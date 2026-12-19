@@ -8,7 +8,7 @@ try {
   setupSMTP();
   await connect(process.env.MONGODB_URI ?? "");
   const port = Number(process.env.PORT || 4000);
-  const host = process.env.RENDER ? "0.0.0.0" : "localhost";
+  const host = process.env.RENDER || process.env.HOST === "0.0.0.0" ? "0.0.0.0" : "localhost";
   app.listen(port, host, () => console.log("MovieTime API listening on", port));
 } catch (error) {
   console.error(
