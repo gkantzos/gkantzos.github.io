@@ -1,3 +1,4 @@
+import { API_BASE } from '../../backend';
 import { Button, Input, DialogTitle, Modal } from '../../components/ui';
 import React, { useEffect, useState, JSX } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -90,7 +91,7 @@ const BookingPage: React.FC = () => {
         const movieData = await fetchMovieDetails(parseInt(movieId));
         setMovie(movieData);
 
-        const res = await fetch(`http://localhost:4000/api/shows?cinema=${cinemaName}&movieId=${movieId}`);
+        const res = await fetch(`${API_BASE}/api/shows?cinema=${cinemaName}&movieId=${movieId}`);
         const data = await res.json();
 
         const sorted = data.shows.sort((a: Show, b: Show) =>
@@ -148,7 +149,7 @@ const BookingPage: React.FC = () => {
     setBookingInProgress(true);
     setBookingError('');
     try {
-      const res = await fetch(`http://localhost:4000/api/shows/${selectedShow._id}/book`, {
+      const res = await fetch(`${API_BASE}/api/shows/${selectedShow._id}/book`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

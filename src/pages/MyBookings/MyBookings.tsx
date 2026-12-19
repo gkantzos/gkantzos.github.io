@@ -1,3 +1,4 @@
+import { API_BASE } from '../../backend';
 import { Button, ConfirmCancel } from '../../components/ui';
 import React, { useCallback, useEffect, useState } from 'react';
 import { CalendarDays, MapPin, Ticket, XCircle } from 'lucide-react';
@@ -26,7 +27,7 @@ const MyBookings: React.FC = () => {
 
   const loadBookings = useCallback(async () => {
     if (!token) return;
-    const res = await fetch('http://localhost:4000/api/bookings', { headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(API_BASE + '/api/bookings', { headers: { Authorization: `Bearer ${token}` } });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
     setBookings(data.bookings);
@@ -39,7 +40,7 @@ const MyBookings: React.FC = () => {
 
   const cancelBooking = async (id: string) => {
     if (!token) return;
-    const res = await fetch(`http://localhost:4000/api/bookings/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(`${API_BASE}/api/bookings/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
     const data = await res.json();
     if (!res.ok) { setMessage(data.error); return; }
     setBookings(current => current.map(booking => booking._id === id ? data.booking : booking));

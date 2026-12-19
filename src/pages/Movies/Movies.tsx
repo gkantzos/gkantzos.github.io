@@ -1,3 +1,4 @@
+import { API_BASE } from '../../backend';
 import { Input, NativeSelect } from '../../components/ui';
 import React, { useEffect, useState } from 'react';
 import { fetchPopularMovies } from '../../api';
@@ -74,7 +75,7 @@ const Movies: React.FC = () => {
 
   useEffect(() => {
     if (!token) { setFavoriteMovieIds([]); return; }
-    fetch('http://localhost:4000/api/auth/favorites', { headers: { Authorization: `Bearer ${token}` } })
+    fetch(API_BASE + '/api/auth/favorites', { headers: { Authorization: `Bearer ${token}` } })
       .then(res => res.json())
       .then(data => setFavoriteMovieIds(data.favoriteMovieIds || []))
       .catch(() => setFavoriteMovieIds([]));
@@ -87,7 +88,7 @@ const Movies: React.FC = () => {
   const toggleFavorite = async (id: number) => {
     if (!isLoggedIn || !token) { setShowAuth(true); return; }
     const isFavorite = favoriteMovieIds.includes(id);
-    const res = await fetch(`http://localhost:4000/api/auth/favorites/${id}`, {
+    const res = await fetch(`${API_BASE}/api/auth/favorites/${id}`, {
       method: isFavorite ? 'DELETE' : 'POST',
       headers: { Authorization: `Bearer ${token}` }
     });

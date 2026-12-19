@@ -1,3 +1,4 @@
+import { API_BASE } from '../../backend';
 import { Button } from '../../components/ui';
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
@@ -51,7 +52,7 @@ const MovieDetails: React.FC = () => {
         setTrailerKey(trailer ? trailer.key : null);
 
         // ✅ Αυτόματο seed
-        fetch(`http://localhost:4000/api/shows/seed/${movieData.id}`, {
+        fetch(`${API_BASE}/api/shows/seed/${movieData.id}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ releaseDate: movieData.release_date })
@@ -69,7 +70,7 @@ const MovieDetails: React.FC = () => {
 
   useEffect(() => {
     if (!token || !id) { setIsFavorite(false); return; }
-    fetch('http://localhost:4000/api/auth/favorites', { headers: { Authorization: `Bearer ${token}` } })
+    fetch(API_BASE + '/api/auth/favorites', { headers: { Authorization: `Bearer ${token}` } })
       .then(res => res.json())
       .then(data => setIsFavorite((data.favoriteMovieIds || []).includes(Number(id))))
       .catch(() => setIsFavorite(false));
@@ -78,7 +79,7 @@ const MovieDetails: React.FC = () => {
   const toggleFavorite = async () => {
     if (!movie) return;
     if (!isLoggedIn || !token) { setShowAuth(true); return; }
-    const res = await fetch(`http://localhost:4000/api/auth/favorites/${movie.id}`, {
+    const res = await fetch(`${API_BASE}/api/auth/favorites/${movie.id}`, {
       method: isFavorite ? 'DELETE' : 'POST',
       headers: { Authorization: `Bearer ${token}` }
     });

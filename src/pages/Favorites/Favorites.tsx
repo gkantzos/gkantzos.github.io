@@ -1,3 +1,4 @@
+import { API_BASE } from '../../backend';
 import React, { useEffect, useState } from 'react';
 import { Heart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -15,7 +16,7 @@ const Favorites: React.FC = () => {
 
   useEffect(() => {
     if (!token) { setLoading(false); return; }
-    fetch('http://localhost:4000/api/auth/favorites', { headers: { Authorization: `Bearer ${token}` } })
+    fetch(API_BASE + '/api/auth/favorites', { headers: { Authorization: `Bearer ${token}` } })
       .then(res => res.json())
       .then(async data => {
         const favoriteIds = data.favoriteMovieIds || [];
@@ -28,7 +29,7 @@ const Favorites: React.FC = () => {
 
   const toggleFavorite = async (id: number) => {
     if (!token) return;
-    const res = await fetch(`http://localhost:4000/api/auth/favorites/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(`${API_BASE}/api/auth/favorites/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
     const data = await res.json();
     if (res.ok) { setIds(data.favoriteMovieIds); setMovies(current => current.filter(movie => movie.id !== id)); }
   };

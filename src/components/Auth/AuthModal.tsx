@@ -1,3 +1,4 @@
+import { API_BASE } from '../../backend';
 import { Button, Input, DialogTitle, Modal } from '../ui';
 import { X } from 'lucide-react';
 import React, { useState } from 'react';
@@ -28,7 +29,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('http://localhost:4000/api/auth/login', {
+      const res = await fetch(API_BASE + '/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -53,7 +54,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('http://localhost:4000/api/auth/register', {
+      const res = await fetch(API_BASE + '/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -73,7 +74,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('http://localhost:4000/api/auth/verify', {
+      const res = await fetch(API_BASE + '/api/auth/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, code })
@@ -94,7 +95,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('http://localhost:4000/api/auth/forgot-password', {
+      const res = await fetch(API_BASE + '/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
@@ -118,7 +119,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('http://localhost:4000/api/auth/reset-password', {
+      const res = await fetch(API_BASE + '/api/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, code, password })

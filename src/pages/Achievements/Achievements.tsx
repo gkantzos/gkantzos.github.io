@@ -1,3 +1,4 @@
+import { API_BASE } from '../../backend';
 import { Button, Progress } from '../../components/ui';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Award, Clapperboard, Crown, Film, Gift, Lock, Medal, Popcorn, Sparkles, Star, Ticket, Trophy } from 'lucide-react';
@@ -45,7 +46,7 @@ const Achievements: React.FC = () => {
 
   const loadProfile = useCallback(async () => {
     if (!token) return;
-    const res = await fetch('http://localhost:4000/api/auth/profile', {
+    const res = await fetch(API_BASE + '/api/auth/profile', {
       headers: { Authorization: `Bearer ${token}` }
     });
     const data = await res.json();
@@ -65,7 +66,7 @@ const Achievements: React.FC = () => {
     if (!token) return;
     setError('');
     try {
-      const res = await fetch(`http://localhost:4000/api/auth/rewards/${achievementId}/claim`, {
+      const res = await fetch(`${API_BASE}/api/auth/rewards/${achievementId}/claim`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       });
