@@ -1,3 +1,5 @@
+import { Button, Input, DialogTitle, Modal } from '../ui';
+import { X } from 'lucide-react';
 import React, { useState } from 'react';
 import styles from './AuthModal.module.css';
 import { useAuth } from '../../Context/AuthContext';
@@ -136,109 +138,107 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
   };
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modalWrapper}>
-        <div className={styles.modal} onClick={e => e.stopPropagation()}>
-          <button className={styles.closeButton} onClick={onClose}>✕</button>
+    <Modal overlay={styles.overlay} className={styles.modal} onClose={onClose}>
+          <Button size="icon" aria-label="Κλείσιμο" className={styles.closeButton} onClick={onClose}><X size={19} /></Button>
 
           {mode === 'verify' ? (
             <>
-              <div className={styles.title}>Επαλήθευση</div>
+              <DialogTitle className={styles.title}>Επαλήθευση</DialogTitle>
               <div className={styles.subtitle}>
                 Εισάγετε τον 6ψήφιο κωδικό που στάλθηκε στο {email}
               </div>
-              {error && <div className={styles.error}>{error}</div>}
-              {success && <div className={styles.success}>{success}</div>}
+              {error && <div role="alert" className={styles.error}>{error}</div>}
+              {success && <div role="status" className={styles.success}>{success}</div>}
               <div className={styles.inputGroup}>
-                <input
+                <Input
                   className={styles.input}
-                  type="text"
+                  type="text" inputMode="numeric" autoComplete="one-time-code"
                   placeholder="Κωδικός επαλήθευσης"
                   value={code}
                   onChange={e => setCode(e.target.value)}
                   maxLength={6}
                 />
               </div>
-              <button
+              <Button
                 className={styles.submitButton}
                 onClick={handleVerify}
                 disabled={loading || code.length !== 6}
               >
                 {loading ? 'Επαλήθευση...' : 'Επαλήθευση'}
-              </button>
+              </Button>
             </>
           ) : mode === 'forgot' ? (
             <>
-              <div className={styles.title}>Επαναφορά κωδικού</div>
+              <DialogTitle className={styles.title}>Επαναφορά κωδικού</DialogTitle>
               <div className={styles.subtitle}>Θα στείλουμε έναν 6ψήφιο κωδικό στο email σας.</div>
-              {error && <div className={styles.error}>{error}</div>}
+              {error && <div role="alert" className={styles.error}>{error}</div>}
               <div className={styles.inputGroup}>
-                <input className={styles.input} type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
+                <Input className={styles.input} type="email" autoComplete="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
               </div>
-              <button className={styles.submitButton} onClick={handleForgotPassword} disabled={loading || !email}>
+              <Button className={styles.submitButton} onClick={handleForgotPassword} disabled={loading || !email}>
                 {loading ? '...' : 'Αποστολή κωδικού'}
-              </button>
-              <button className={styles.guestButton} onClick={() => { setMode('login'); setError(''); }}>
+              </Button>
+              <Button className={styles.guestButton} onClick={() => { setMode('login'); setError(''); }}>
                 Πίσω στη σύνδεση
-              </button>
+              </Button>
             </>
           ) : mode === 'reset' ? (
             <>
-              <div className={styles.title}>Νέος κωδικός</div>
+              <DialogTitle className={styles.title}>Νέος κωδικός</DialogTitle>
               <div className={styles.subtitle}>Εισαγάγετε τον κωδικό που στάλθηκε στο {email}.</div>
-              {error && <div className={styles.error}>{error}</div>}
-              {success && <div className={styles.success}>{success}</div>}
+              {error && <div role="alert" className={styles.error}>{error}</div>}
+              {success && <div role="status" className={styles.success}>{success}</div>}
               <div className={styles.inputGroup}>
-                <input className={styles.input} type="text" placeholder="Κωδικός επαναφοράς" value={code} onChange={e => setCode(e.target.value)} maxLength={6} />
-                <input className={styles.input} type="password" placeholder="Νέος κωδικός" value={password} onChange={e => setPassword(e.target.value)} />
-                <input className={styles.input} type="password" placeholder="Επιβεβαίωση νέου κωδικού" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
+                <Input className={styles.input} type="text" inputMode="numeric" autoComplete="one-time-code" placeholder="Κωδικός επαναφοράς" value={code} onChange={e => setCode(e.target.value)} maxLength={6} />
+                <Input className={styles.input} type="password" autoComplete="new-password" placeholder="Νέος κωδικός" value={password} onChange={e => setPassword(e.target.value)} />
+                <Input className={styles.input} type="password" autoComplete="new-password" placeholder="Επιβεβαίωση νέου κωδικού" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
               </div>
-              <button className={styles.submitButton} onClick={handleResetPassword} disabled={loading || code.length !== 6 || !password || password !== confirmPassword}>
+              <Button className={styles.submitButton} onClick={handleResetPassword} disabled={loading || code.length !== 6 || !password || password !== confirmPassword}>
                 {loading ? '...' : 'Αλλαγή κωδικού'}
-              </button>
+              </Button>
             </>
           ) : (
             <>
-              <div className={styles.title}>MovieTime</div>
+              <DialogTitle className={styles.title}>MovieTime</DialogTitle>
               <div className={styles.subtitle}>Συνδεθείτε για να κάνετε κράτηση</div>
 
               <div className={styles.tabs}>
-                <button
+                <Button aria-pressed={mode === 'login'}
                   className={`${styles.tab} ${mode === 'login' ? styles.active : ''}`}
                   onClick={() => { setMode('login'); setError(''); setConfirmPassword(''); }}
                 >
                   Σύνδεση
-                </button>
-                <button
+                </Button>
+                <Button aria-pressed={mode === 'register'}
                   className={`${styles.tab} ${mode === 'register' ? styles.active : ''}`}
                   onClick={() => { setMode('register'); setError(''); }}
                 >
                   Εγγραφή
-                </button>
+                </Button>
               </div>
 
-              {error && <div className={styles.error}>{error}</div>}
-              {success && <div className={styles.success}>{success}</div>}
+              {error && <div role="alert" className={styles.error}>{error}</div>}
+              {success && <div role="status" className={styles.success}>{success}</div>}
 
               <div className={styles.inputGroup}>
-                <input
+                <Input
                   className={styles.input}
-                  type="email"
+                  type="email" autoComplete="email"
                   placeholder="Email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                 />
-                <input
+                <Input
                   className={styles.input}
-                  type="password"
+                  type="password" autoComplete={mode === "login" ? "current-password" : "new-password"}
                   placeholder="Κωδικός"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                 />
                 {mode === 'register' && (
-                  <input
+                  <Input
                     className={styles.input}
-                    type="password"
+                    type="password" autoComplete="new-password"
                     placeholder="Επιβεβαίωση κωδικού"
                     value={confirmPassword}
                     onChange={e => setConfirmPassword(e.target.value)}
@@ -246,33 +246,31 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
                 )}
               </div>
 
-              <button
+              <Button
                 className={styles.submitButton}
                 onClick={mode === 'login' ? handleLogin : handleRegister}
                 disabled={loading || !email || !password || (mode === 'register' && password !== confirmPassword)}
               >
                 {loading ? '...' : mode === 'login' ? 'Σύνδεση' : 'Εγγραφή'}
-              </button>
+              </Button>
 
               {mode === 'login' && (
-                <button className={styles.forgotButton} onClick={() => { setMode('forgot'); setError(''); setSuccess(''); }}>
+                <Button className={styles.forgotButton} onClick={() => { setMode('forgot'); setError(''); setSuccess(''); }}>
                   Ξεχάσατε τον κωδικό σας;
-                </button>
+                </Button>
               )}
 
               {showGuest && (
                 <>
                   <div className={styles.divider}>ή</div>
-                  <button className={styles.guestButton} onClick={onGuest}>
+                  <Button className={styles.guestButton} onClick={onGuest}>
                     Συνέχεια ως επισκέπτης
-                  </button>
+                  </Button>
                 </>
               )}
             </>
           )}
-        </div>
-      </div>
-    </div>
+    </Modal>
   );
 };
 

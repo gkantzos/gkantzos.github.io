@@ -1,3 +1,4 @@
+import { Button, ConfirmCancel } from '../../components/ui';
 import React, { useCallback, useEffect, useState } from 'react';
 import { CalendarDays, MapPin, Ticket, XCircle } from 'lucide-react';
 import { useAuth } from '../../Context/AuthContext';
@@ -37,7 +38,7 @@ const MyBookings: React.FC = () => {
   }, [isLoggedIn, loadBookings]);
 
   const cancelBooking = async (id: string) => {
-    if (!token || !window.confirm('Θέλετε σίγουρα να ακυρώσετε την κράτηση;')) return;
+    if (!token) return;
     const res = await fetch(`http://localhost:4000/api/bookings/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
     const data = await res.json();
     if (!res.ok) { setMessage(data.error); return; }
@@ -53,7 +54,7 @@ const MyBookings: React.FC = () => {
     {bookings.length === 0 ? <div className={styles.empty}><Ticket size={42} /><p>Δεν έχετε κάνει ακόμη κρατήσεις.</p></div> : <div className={styles.list}>
       {bookings.map(booking => <article className={`${styles.card} ${booking.status === 'cancelled' ? styles.cancelled : ''}`} key={booking._id}>
         <div className={styles.ticketIcon}><Ticket /></div><div className={styles.info}><h2>{booking.movieTitle}</h2><p><MapPin size={15} /> {booking.cinemaId} · {booking.hall}</p><p><CalendarDays size={15} /> {new Date(booking.date).toLocaleDateString('el-GR')} · {booking.time}</p><p className={styles.seats}>Θέσεις: {booking.seatIndexes.map(seatLabel).join(', ')}</p>{booking.rewardName && <small>Reward: {booking.rewardName}</small>}</div>
-        <div className={styles.actions}>{booking.status === 'confirmed' ? <button onClick={() => cancelBooking(booking._id)}><XCircle size={16} /> Ακύρωση</button> : <span>Ακυρώθηκε</span>}</div>
+        <div className={styles.actions}>{booking.status === 'confirmed' ? <ConfirmCancel title={booking.movieTitle} onConfirm={() => cancelBooking(booking._id)}><Button><XCircle size={16} /> Ακύρωση</Button></ConfirmCancel> : <span>Ακυρώθηκε</span>}</div>
       </article>)}
     </div>}
   </section>;

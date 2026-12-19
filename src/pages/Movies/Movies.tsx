@@ -1,3 +1,4 @@
+import { Input, NativeSelect } from '../../components/ui';
 import React, { useEffect, useState } from 'react';
 import { fetchPopularMovies } from '../../api';
 import Cards from '../../components/Cards/Cards';
@@ -111,8 +112,8 @@ const Movies: React.FC = () => {
         </div>
 
         <div className={styles.filters}>
-          <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Αναζήτηση ταινίας..." />
-          <select value={selectedGenre} onChange={event => setSelectedGenre(event.target.value)}><option value="all">Όλα τα είδη</option>{genres.map(genre => <option key={genre} value={genre}>{genre}</option>)}</select>
+          <Input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Αναζήτηση ταινίας..." />
+          <NativeSelect aria-label="Είδος ταινίας" value={selectedGenre} onChange={event => setSelectedGenre(event.target.value)}><option value="all">Όλα τα είδη</option>{genres.map(genre => <option key={genre} value={genre}>{genre}</option>)}</NativeSelect>
         </div>
         {favoriteMessage && <p className={styles.favoriteMessage}>{favoriteMessage}</p>}
 

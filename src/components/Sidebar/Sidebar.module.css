@@ -24,8 +24,8 @@
 .navList li { margin-bottom:20px; }
 .navLink { display:flex; align-items:center; min-height:42px; padding:8px 10px; border-radius:6px; color:#ccc; font-size:clamp(1rem, 1vw, 1.2rem); text-decoration:none; transition:background-color .2s ease, color .2s ease; }
 .navLink:hover { background:#00bcd4; color:#121212; }
-.icon { flex-shrink:0; width:24px; height:24px; margin-right:10px; fill:#00bcd4; }
-.navLink:hover .icon, .active .icon { fill:#26c6da; }
+.icon { flex-shrink:0; width:24px; height:24px; margin-right:10px; color:#00bcd4; }
+.navLink:hover .icon, .active .icon { color:#26c6da; }
 .label { white-space:nowrap; overflow:hidden; }
 .active .navLink { background:#00bcd4; color:#000; font-weight:700; }
 

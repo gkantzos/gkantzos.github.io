@@ -1,3 +1,4 @@
+import { Button } from '../../components/ui';
 import React, { useCallback, useEffect, useState } from 'react';
 import styles from './Home.module.css';
 import { fetchPopularMovies, fetchUpcomingMovies } from '../../api';
@@ -38,7 +39,7 @@ const Home: React.FC = () => {
     if (isDesktop) return 6;      // Desktop: 8 οριζόντια
     if (isUltrawide) return 6;   // Ultrawide: 12 οριζόντια
     return 6;
-  }, [isUltrawide]);
+  }, [isMobile, isTablet, isDesktop, isUltrawide]);
 
   // Ενημερώνουμε το πλήθος εμφάνισης όταν αλλάζει το tab ή το μέγεθος οθόνης
   useEffect(() => {
@@ -75,12 +76,12 @@ const Home: React.FC = () => {
         <p>
           Experience the ultimate cinematic journey with premium Dolby Atmos sound and 8K screenings. MovieTime Cinemas offer you the comfort, quality, and entertainment you truly deserve.
         </p>
-        <button
+        <Button
           className={styles.bookingButton}
           onClick={() => navigate('/movies')}
         >
           Book a Ticket
-        </button>
+        </Button>
       </div>
 
       <div className={styles.capacityWrapper}>
@@ -101,18 +102,18 @@ const Home: React.FC = () => {
       </div>
 
       <div className={styles.tabs}>
-        <button
+        <Button aria-pressed={activeTab === 'now'}
           className={`${styles.tabButton} ${activeTab === 'now' ? styles.active : ''}`}
           onClick={() => setActiveTab('now')}
         >
           PLAYING NOW
-        </button>
-        <button
+        </Button>
+        <Button aria-pressed={activeTab === 'upcoming'}
           className={`${styles.tabButton} ${activeTab === 'upcoming' ? styles.active : ''}`}
           onClick={() => setActiveTab('upcoming')}
         >
           UPCOMING
-        </button>
+        </Button>
       </div>
 
       {/* Κάρτες ταινιών */}
@@ -129,9 +130,9 @@ const Home: React.FC = () => {
       {((activeTab === 'now' && numMoviesToShow < popularMovies.length) ||
         (activeTab === 'upcoming' && numMoviesToShow < upcomingMovies.length)) && (
         <div className={styles.showMoreContainer}>
-          <button onClick={handleShowMore} className={styles.showMoreButton}>
+          <Button onClick={handleShowMore} className={styles.showMoreButton}>
             LOAD MORE...
-          </button>
+          </Button>
         </div>
       )}
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}

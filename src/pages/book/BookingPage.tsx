@@ -1,7 +1,8 @@
+import { Button, Input, DialogTitle, Modal } from '../../components/ui';
 import React, { useEffect, useState, JSX } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { fetchMovieDetails } from '../../api';
-import { ArrowLeft, Clock, Star, MapPin } from 'lucide-react';
+import { Armchair, CircleCheck, Trophy, X, ArrowLeft, Clock, Star, MapPin } from 'lucide-react';
 import styles from './BookingPage.module.css';
 import AuthModal from '../../components/Auth/AuthModal';
 import { useAuth } from '../../Context/AuthContext';
@@ -26,12 +27,7 @@ interface MovieDetails {
 
 // Seat SVG icon
 const SeatIcon = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 24 24" fill={color} xmlns="http://www.w3.org/2000/svg">
-    <rect x="3" y="10" width="18" height="9" rx="2" />
-    <rect x="5" y="7" width="14" height="5" rx="2" />
-    <rect x="3" y="17" width="3" height="4" rx="1" />
-    <rect x="18" y="17" width="3" height="4" rx="1" />
-  </svg>
+  <Armchair size={18} color={color} />
 );
 
 const cinemaLayouts: Record<string, {
@@ -232,17 +228,17 @@ const BookingPage: React.FC = () => {
         const isAvailable = seats[idx];
         const isSelected = selectedSeats.includes(idx);
         rowSeats.push(
-          <button
+          <Button
             key={`l-${idx}`}
             className={[styles.seat, isSelected ? styles.selected : isAvailable ? styles.available : styles.taken].join(' ')}
             onClick={() => isAvailable && setSelectedSeats(current =>
               isSelected ? current.filter(seat => seat !== idx) : [...current, idx]
             )}
             disabled={!isAvailable}
-            title={getSeatLabel(idx)}
+            aria-pressed={isSelected} aria-label={getSeatLabel(idx)} title={getSeatLabel(idx)}
           >
             <SeatIcon color={isSelected ? '#fff' : isAvailable ? '#00bcd4' : '#862c2c'} />
-          </button>
+          </Button>
         );
       }
 
@@ -255,17 +251,17 @@ const BookingPage: React.FC = () => {
         const isAvailable = seats[idx];
         const isSelected = selectedSeats.includes(idx);
         rowSeats.push(
-          <button
+          <Button
             key={`c-${idx}`}
             className={[styles.seat, isSelected ? styles.selected : isAvailable ? styles.available : styles.taken].join(' ')}
             onClick={() => isAvailable && setSelectedSeats(current =>
               isSelected ? current.filter(seat => seat !== idx) : [...current, idx]
             )}
             disabled={!isAvailable}
-            title={getSeatLabel(idx)}
+            aria-pressed={isSelected} aria-label={getSeatLabel(idx)} title={getSeatLabel(idx)}
           >
             <SeatIcon color={isSelected ? '#fff' : isAvailable ? '#00bcd4' : '#862c2c'} />
-          </button>
+          </Button>
         );
       }
 
@@ -278,17 +274,17 @@ const BookingPage: React.FC = () => {
         const isAvailable = seats[idx];
         const isSelected = selectedSeats.includes(idx);
         rowSeats.push(
-          <button
+          <Button
             key={`r-${idx}`}
             className={[styles.seat, isSelected ? styles.selected : isAvailable ? styles.available : styles.taken].join(' ')}
             onClick={() => isAvailable && setSelectedSeats(current =>
               isSelected ? current.filter(seat => seat !== idx) : [...current, idx]
             )}
             disabled={!isAvailable}
-            title={getSeatLabel(idx)}
+            aria-pressed={isSelected} aria-label={getSeatLabel(idx)} title={getSeatLabel(idx)}
           >
             <SeatIcon color={isSelected ? '#fff' : isAvailable ? '#00bcd4' : '#862c2c'} />
-          </button>
+          </Button>
         );
       }
 
@@ -318,10 +314,10 @@ const BookingPage: React.FC = () => {
 
       {/* Header */}
       <div className={styles.header}>
-        <button className={styles.backButton} onClick={() => navigate(-1)}>
+        <Button className={styles.backButton} onClick={() => navigate(-1)}>
           <ArrowLeft size={16} />
           Πίσω
-        </button>
+        </Button>
         <div>
           <div className={styles.headerTitle}>Κράτηση Εισιτηρίων</div>
           <div className={styles.headerSubtitle}>
@@ -353,7 +349,7 @@ const BookingPage: React.FC = () => {
       {/* Booking Summary */}
       {booking && (
         <div className={styles.summary}>
-          <div className={styles.summaryTitle}>✅ Κράτηση Επιβεβαιώθηκε!</div>
+          <div className={styles.summaryTitle}><CircleCheck size={22} /> Κράτηση Επιβεβαιώθηκε!</div>
           <div className={styles.summaryDetails}>
             <div className={styles.summaryItem}>
               <span className={styles.summaryLabel}>Ημερομηνία</span>
@@ -386,7 +382,7 @@ const BookingPage: React.FC = () => {
         <div className={styles.sectionTitle}>Επιλέξτε Ημερομηνία</div>
         <div className={styles.dateGrid}>
           {availableDates.map(date => (
-            <button
+            <Button
               key={date}
               onClick={() => setSelectedDate(date)}
               className={[styles.dateButton, date === selectedDate ? styles.selected : ''].join(' ')}
@@ -395,7 +391,7 @@ const BookingPage: React.FC = () => {
               <div className={styles.dateValue}>
                 {new Date(date).toLocaleDateString('el-GR', { day: '2-digit', month: '2-digit' })}
               </div>
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -420,7 +416,7 @@ const BookingPage: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <button
+                <Button
                   className={styles.selectButton}
                   disabled={getAvailableSeats(show.seats) === 0}
                   onClick={e => {
@@ -433,7 +429,7 @@ const BookingPage: React.FC = () => {
                   }}
                 >
                   {getAvailableSeats(show.seats) === 0 ? 'Εξαντλημένο' : 'Επιλογή Θέσεων'}
-                </button>
+                </Button>
               </div>
             ))}
           </div>
@@ -442,13 +438,12 @@ const BookingPage: React.FC = () => {
 
       {/* Modal */}
       {showModal && selectedShow && (
-        <div className={styles.modalOverlay} onClick={() => setShowModal(false)}>
-          <div className={styles.modal} onClick={e => e.stopPropagation()}>
+        <Modal overlay={styles.modalOverlay} className={styles.modal} onClose={() => setShowModal(false)}>
             <div className={styles.modalHeader}>
-              <div className={styles.modalTitle}>
+              <DialogTitle className={styles.modalTitle}>
                 {selectedShow.time} — {selectedShow.hall}
-              </div>
-              <button className={styles.modalClose} onClick={() => setShowModal(false)}>✕</button>
+              </DialogTitle>
+              <Button aria-label="Κλείσιμο" className={styles.modalClose} onClick={() => setShowModal(false)}><X size={18} /></Button>
             </div>
 
             {/* Screen */}
@@ -487,7 +482,7 @@ const BookingPage: React.FC = () => {
             {isLoggedIn && (
               <div className={styles.rewardCodeBox}>
                 <label htmlFor="reward-code">Έχεις reward code;</label>
-                <input
+                <Input
                   id="reward-code"
                   value={rewardCode}
                   onChange={event => setRewardCode(event.target.value.toUpperCase())}
@@ -499,7 +494,7 @@ const BookingPage: React.FC = () => {
 
             {bookingError && <div className={styles.bookingError}>{bookingError}</div>}
 
-            <button
+            <Button
               className={styles.confirmButton}
               disabled={selectedSeats.length === 0 || bookingInProgress}
               onClick={handleConfirm}
@@ -509,9 +504,8 @@ const BookingPage: React.FC = () => {
                 : selectedSeats.length === 0
                 ? 'Επιλέξτε θέση'
                 : `Επιβεβαίωση — ${selectedSeats.length} ${selectedSeats.length === 1 ? 'θέση' : 'θέσεις'}`}
-            </button>
-          </div>
-        </div>
+            </Button>
+        </Modal>
       )}
 
       {showAuth && (
@@ -531,8 +525,8 @@ const BookingPage: React.FC = () => {
 
       {achievementNotifications.length > 0 && (
         <div className={styles.achievementToast}>
-          <button onClick={() => setAchievementNotifications([])}>×</button>
-          <strong>🎉 Νέο Achievement!</strong>
+          <Button aria-label="Κλείσιμο" onClick={() => setAchievementNotifications([])}><X size={18} /></Button>
+          <strong><Trophy size={18} /> Νέο Achievement!</strong>
           {achievementNotifications.map(achievement => (
             <span key={achievement.name}>{achievement.name}{achievement.reward ? ` — ${achievement.reward.name}` : ''}</span>
           ))}

@@ -1,8 +1,9 @@
+import { Button } from '../../components/ui';
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { fetchMovieDetails, fetchMovieVideos, fetchMovieCredits } from '../../api';
 import styles from './MovieDetails.module.css';
-import { Star, Hourglass, Heart } from 'lucide-react';
+import { ArrowLeft, Star, Hourglass, Heart } from 'lucide-react';
 import { useScreen } from '../../Context/ResponsiveContext';
 import { useAuth } from '../../Context/AuthContext';
 import AuthModal from '../../components/Auth/AuthModal';
@@ -97,9 +98,9 @@ const MovieDetails: React.FC = () => {
 
   return (
     <section className={styles.background}>
-      <button className={styles.backButton} onClick={() => navigate(-1)}>
-        ← Πίσω
-      </button>
+      <Button className={styles.backButton} onClick={() => navigate(-1)}>
+        <ArrowLeft size={17} /> Πίσω
+      </Button>
       <div
         className={`${styles.container} ${styles.row} ${styles.alignStart}`}
       >
@@ -109,10 +110,10 @@ const MovieDetails: React.FC = () => {
             alt={movie.title}
             className={styles.poster}
           />
-          <button className={`${styles.favoriteButton} ${isFavorite ? styles.favoriteActive : ''}`} onClick={toggleFavorite}>
+          <Button className={`${styles.favoriteButton} ${isFavorite ? styles.favoriteActive : ''}`} aria-pressed={isFavorite} onClick={toggleFavorite}>
             <Heart size={18} fill={isFavorite ? 'currentColor' : 'none'} />
             {isFavorite ? 'Στα αγαπημένα' : 'Προσθήκη στα αγαπημένα'}
-          </button>
+          </Button>
           {favoriteMessage && <p className={styles.favoriteMessage}>{favoriteMessage}</p>}
           <h2>{movie.title}</h2>
         </div>

@@ -1,3 +1,4 @@
+import { Button } from '../ui';
 import React, { useState } from 'react';
 import styles from './LoginButton.module.css';
 import { useAuth } from '../../Context/AuthContext';
@@ -13,14 +14,14 @@ const LoginButton: React.FC = () => {
         {isLoggedIn ? (
           <>
             <span className={styles.userEmail}>{user?.email}</span>
-            <button className={styles.logoutButton} onClick={logout}>
+            <Button className={styles.logoutButton} onClick={logout}>
               Αποσύνδεση
-            </button>
+            </Button>
           </>
         ) : (
-          <button className={styles.loginButton} onClick={() => setShowAuth(true)}>
+          <Button className={styles.loginButton} onClick={() => setShowAuth(true)}>
             Σύνδεση / Εγγραφή
-          </button>
+          </Button>
         )}
       </div>
 

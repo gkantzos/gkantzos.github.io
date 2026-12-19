@@ -1,0 +1,138 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import request from "supertest";
+import { MongoMemoryReplSet } from "mongodb-memory-server-core";
+import mongoose from "mongoose";
+import { app } from "../src/app.js";
+import { connect } from "../src/config/database.js";
+import { configureEmail } from "../src/services/email.js";
+import { Show, Booking, User } from "../src/models/index.js";
+import { randomBytes } from "node:crypto";
+
+test("MovieTime API", async (t) => {
+  process.env.JWT_SECRET = randomBytes(32).toString("hex");
+  const replica = await MongoMemoryReplSet.create({
+    replSet: { count: 1 },
+    instanceOpts: [{ launchTimeout: 90000 }],
+  });
+  t.after(async () => {
+    await mongoose.disconnect();
+    await replica.stop();
+  });
+  await connect(replica.getUri());
+  await Promise.all([
+    User.createCollection(),
+    Show.createCollection(),
+    Booking.createCollection(),
+  ]);
+  const api = request(app);
+  let code = "",
+    auth = "",
+    showId = "";
+  const account = { email: "test@example.com", password: "longtestpass" };
+  configureEmail(async (_, c) => {
+    code = c;
+  });
+  await t.test("verification, login, reset and JWT revocation", async () => {
+    await api.post("/api/auth/register").send(account).expect(200);
+    assert.match(code, /^\d{6}$/);
+    const verify = () =>
+      api.post("/api/auth/verify").send({ email: account.email, code });
+    const result = await verify().expect(200);
+    await verify().expect(400);
+    await api
+      .post("/api/auth/forgot-password")
+      .send({ email: account.email })
+      .expect(200);
+    account.password += "changed";
+    await api
+      .post("/api/auth/reset-password")
+      .send({ ...account, code })
+      .expect(200);
+    await api
+      .get("/api/auth/profile")
+      .set("Authorization", "Bearer " + result.body.token)
+      .expect(401);
+    auth =
+      "Bearer " +
+      (await api.post("/api/auth/login").send(account).expect(200)).body.token;
+  });
+  const signed = (r: any) => r.set("Authorization", auth);
+  await t.test("favorites", async () => {
+    for (let i = 0; i < 2; i++)
+      await signed(api.post("/api/auth/favorites/22")).expect(200, {
+        favoriteMovieIds: [22],
+      });
+    await signed(api.get("/api/auth/favorites")).expect(200, {
+      favoriteMovieIds: [22],
+    });
+    await signed(api.delete("/api/auth/favorites/22")).expect(200, {
+      favoriteMovieIds: [],
+    });
+  });
+  const seed = () =>
+    api
+      .post("/api/shows/seed/22")
+      .send({ releaseDate: "2099-01-01" })
+      .expect(200);
+  await t.test("duplicate generation and layouts", async () => {
+    await Promise.all([seed(), seed()]);
+    for (const [cinema, count] of [
+      ["StarAvenue", 306],
+      ["CinemaBlvd", 272],
+    ]) {
+      const { body } = await api
+        .get("/api/shows")
+        .query({ cinema, movieId: 22 })
+        .expect(200);
+      assert.equal(body.shows.length, 21);
+      assert.equal(body.shows[0].seats.length, count);
+      showId = body.shows[0]._id;
+    }
+  });
+  const reserve = (seatIndexes: number[], rewardCode?: string) =>
+    api
+      .post("/api/shows/" + showId + "/book")
+      .send({ seatIndexes, rewardCode, movieTitle: "Test", movieId: 22 });
+  await t.test(
+    "simultaneous guests, all-or-none and preserved reservations",
+    async () => {
+      const responses = await Promise.all([reserve([1]), reserve([1])]);
+      assert.deepEqual(responses.map((r) => r.status).sort(), [201, 409]);
+      assert.equal(
+        responses.find((r) => r.status === 409)?.body.show.seats[1],
+        false,
+      );
+      await reserve([1, 2]).expect(409);
+      await reserve([272]).expect(400);
+      await seed();
+      const show = await Show.findById(showId);
+      assert.deepEqual(show?.seats.slice(1, 3), [false, true]);
+    },
+  );
+  await t.test("points, claims, rollback and cancellation", async () => {
+    await signed(reserve([3, 4])).expect(201);
+    const profile = async () =>
+      (await signed(api.get("/api/auth/profile")).expect(200)).body;
+    assert.equal((await profile()).points, 20);
+    const claim = () => signed(api.post("/api/auth/rewards/mt-1/claim"));
+    const reward = (await claim().expect(200)).body.profile.claimedRewards[0];
+    await claim().expect(400);
+    await signed(reserve([5], reward.code)).expect(201);
+    await signed(reserve([6], reward.code)).expect(400);
+    assert.equal((await Show.findById(showId))?.seats[6], true);
+    const list = (await signed(api.get("/api/bookings")).expect(200)).body
+      .bookings;
+    assert.equal(list.length, 2);
+    const cancel = () =>
+      signed(
+        api.delete("/api/bookings/" + list.find((b: any) => b.rewardName)._id),
+      );
+    await cancel().expect(200);
+    assert.equal((await profile()).points, 20);
+    assert.equal((await profile()).claimedRewards[0].usedAt, undefined);
+    await reserve([5]).expect(201);
+    await cancel().expect(422);
+    assert.equal((await Show.findById(showId))?.seats[5], false);
+  });
+});

@@ -1,3 +1,4 @@
+import { Button, Progress } from '../../components/ui';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Award, Clapperboard, Crown, Film, Gift, Lock, Medal, Popcorn, Sparkles, Star, Ticket, Trophy } from 'lucide-react';
 import { useAuth } from '../../Context/AuthContext';
@@ -93,8 +94,8 @@ const Achievements: React.FC = () => {
       </header>
       {error && <p className={styles.error}>{error}</p>}
       <div className={styles.tabs}>
-        <button className={activeTab === 'achievements' ? styles.activeTab : ''} onClick={() => setActiveTab('achievements')}>Achievements</button>
-        <button className={activeTab === 'rewards' ? styles.activeTab : ''} onClick={() => setActiveTab('rewards')}>My Rewards</button>
+        <Button aria-pressed={activeTab === 'achievements'} className={activeTab === 'achievements' ? styles.activeTab : ''} onClick={() => setActiveTab('achievements')}>Achievements</Button>
+        <Button aria-pressed={activeTab === 'rewards'} className={activeTab === 'rewards' ? styles.activeTab : ''} onClick={() => setActiveTab('rewards')}>My Rewards</Button>
       </div>
       {activeTab === 'achievements' ? <div className={styles.grid}>
         {profile?.achievements.map(achievement => {
@@ -105,8 +106,8 @@ const Achievements: React.FC = () => {
             <div className={styles.icon}>{icons[achievement.icon] || <Lock />}</div>
             <div className={styles.content}><h2>{achievement.name}</h2><p>{achievement.description}</p><small>{achievement.unlocked ? 'Ξεκλειδώθηκε' : 'Κλειδωμένο'}</small>
               <div className={styles.progressLabel}><span>Πρόοδος</span><span>{pointsProgress} / {achievement.pointsRequired} πόντοι</span></div>
-              <div className={styles.progressTrack}><div className={styles.progressFill} style={{ width: `${progress}%` }} /></div>
-              {achievement.reward && (claimed ? <div className={styles.code}><Gift size={15} /> Κωδικός: {claimed.code}</div> : achievement.unlocked ? <button onClick={() => claimReward(achievement.id)}>Πάρε το {achievement.reward.name}</button> : <div className={styles.reward}><Gift size={15} /> Reward: {achievement.reward.name}</div>)}</div>
+              <Progress aria-label={achievement.name} className={styles.progressTrack} indicatorClass={styles.progressFill} value={progress} />
+              {achievement.reward && (claimed ? <div className={styles.code}><Gift size={15} /> Κωδικός: {claimed.code}</div> : achievement.unlocked ? <Button onClick={() => claimReward(achievement.id)}>Πάρε το {achievement.reward.name}</Button> : <div className={styles.reward}><Gift size={15} /> Reward: {achievement.reward.name}</div>)}</div>
           </article>;
         })}
       </div> : <div className={styles.rewardsGrid}>
@@ -118,7 +119,7 @@ const Achievements: React.FC = () => {
         </article>)}
         {profile?.achievements.filter(achievement => achievement.reward && achievement.unlocked && !profile.claimedRewards.some(reward => reward.rewardId === achievement.id)).map(achievement => <article key={achievement.id} className={styles.rewardCard}>
           <div className={styles.icon}>{icons[achievement.icon] || <Gift />}</div>
-          <div className={styles.content}><h2>{achievement.reward?.name}</h2><p>Από το achievement: {achievement.name}</p><button onClick={() => claimReward(achievement.id)}>Απόκτηση Reward</button></div>
+          <div className={styles.content}><h2>{achievement.reward?.name}</h2><p>Από το achievement: {achievement.name}</p><Button onClick={() => claimReward(achievement.id)}>Απόκτηση Reward</Button></div>
         </article>)}
         {profile && profile.claimedRewards.length === 0 && !profile.achievements.some(achievement => achievement.reward && achievement.unlocked) && <div className={styles.noRewards}>Δεν έχεις ξεκλειδώσει ακόμη rewards. Συνέχισε με κρατήσεις για να κερδίσεις!</div>}
       </div>}

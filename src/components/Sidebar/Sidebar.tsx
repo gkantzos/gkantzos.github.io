@@ -1,11 +1,9 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ReactComponent as HomeIcon } from '../../assets/house-solid.svg';
-import { ReactComponent as MovieIcon } from '../../assets/video-camera-svgrepo-com.svg';
 import styles from './Sidebar.module.css';
 import LogoImage from '../../assets/moviesite logo.png';
 import { useScreen } from '../../Context/ResponsiveContext';
-import { Award, Heart, Ticket } from 'lucide-react';
+import { House as HomeIcon, Clapperboard as MovieIcon, Award, Heart, Ticket } from 'lucide-react';
 
 const Sidebar: React.FC = () => {
   const location = useLocation();

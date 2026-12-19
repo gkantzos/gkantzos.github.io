@@ -1,3 +1,4 @@
+import { Button } from '../ui';
 import React, { useEffect, useState } from 'react';
 import styles from './Cards.module.css';
 import { fetchMovieVideos } from '../../api';
@@ -98,14 +99,14 @@ if (!trailer) {
 
               <div className={styles.cardContent}>
                 {onToggleFavorite && (
-                  <button
+                  <Button
                     className={`${styles.favoriteButton} ${favoriteMovieIds.includes(movie.id) ? styles.favoriteActive : ''}`}
                     onClick={event => { event.stopPropagation(); onToggleFavorite(movie.id); }}
-                    aria-label="Προσθήκη στα αγαπημένα"
+                    aria-pressed={favoriteMovieIds.includes(movie.id)} aria-label={movie.title + " · Αγαπημένα"}
                     title={favoriteMovieIds.includes(movie.id) ? 'Αφαίρεση από αγαπημένα' : 'Προσθήκη στα αγαπημένα'}
                   >
                     <Heart size={19} fill={favoriteMovieIds.includes(movie.id) ? 'currentColor' : 'none'} />
-                  </button>
+                  </Button>
                 )}
                 <p><strong>Description:</strong></p>
                 <p>{truncate(movie.overview, getMaxWords())}</p>

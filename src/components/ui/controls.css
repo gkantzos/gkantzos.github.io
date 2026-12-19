@@ -1,0 +1,44 @@
+:root {
+  --cinema-accent: #00bcd4;
+  --cinema-ring: #26c6da;
+  --cinema-panel: linear-gradient(135deg, #0a0a0a, #1a0b0b 50%, #0b1a1a);
+}
+:where(.ui-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  cursor: pointer;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+.ui-button > svg { flex-shrink: 0; pointer-events: none; }
+.ui-button.regular { padding: .7rem 1rem; border-radius: 2rem; font-weight: 600; }
+.ui-button.icon-only { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+.ui-button.primary { background: var(--cinema-accent); color: #071314; border: 0; }
+.ui-button.outline { background: transparent; border: 1px solid #00bcd480; color: #b9f6ff; }
+.ui-button.ghost { background: transparent; border: none; color: inherit; }
+.ui-button.danger { background: #862c2c; border: 1px solid #ff707080; color: white; }
+.ui-button:is(.outline,.ghost):hover { background: #00bcd41a; }
+.ui-button.danger:hover { background: #a43535; }
+:where(.ui-button:disabled) { opacity: .55; cursor: not-allowed; }
+:is(button,a,input,select,[tabindex]):focus-visible {
+  outline: 2px solid var(--cinema-ring) !important;
+  outline-offset: 3px;
+}
+[data-slot="input"], [data-slot="native-select"] { min-height: 44px; min-width: 0; box-sizing: border-box; color-scheme: dark; }
+[data-slot="dialog-content"], .confirm-panel {
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 30px 90px #000a, inset 0 1px #ffffff0f;
+  outline: none;
+  overscroll-behavior: contain;
+}
+[data-slot="dialog-content"] h2 { margin-top: 0; }
+.confirm-overlay { position: fixed; inset: 0; z-index: 2100; display: grid; place-items: center; background: #000c; backdrop-filter: blur(6px); }
+.confirm-panel { width: min(92vw, 430px); padding: 28px; border-radius: 20px; background: var(--cinema-panel); border: 1px solid #00bcd44d; color: white; }
+.confirm-panel h2 { margin: 0; font-size: 1.25rem; }
+.confirm-panel p { color: #ccc; line-height: 1.55; margin: 12px 0 24px; }
+.confirm-panel > div { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
