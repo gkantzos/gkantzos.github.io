@@ -49,3 +49,11 @@ Each authenticated seat earns 10 points. Claim each tier once without spending p
 | 1250 | Hall of Fame | Five free tickets |
 | 1500 | Lifetime Spotlight | Movie night for five with snacks |
 | 2000 | MovieTime Royalty | Movie night for six with snacks |
+
+## Render email
+
+Enable Gmail API in Google Cloud. Configure Google Auth Platform for an external audience, add the sender as a test user during testing and request only https://www.googleapis.com/auth/gmail.send. Create a Web application OAuth client with https://developers.google.com/oauthplayground as an authorized redirect URI.
+
+In OAuth Playground choose your own OAuth credentials, offline access and consent. Enter the client ID and secret, authorize gmail.send with the sending account and exchange the authorization code. In Render Environment set GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN (the refresh token, not the access token) and GMAIL_FROM (the authorized Gmail address). Save and redeploy. Never commit credentials. External testing tokens can expire after seven days. For ongoing use review Google's publishing requirements and reauthorize after switching to production.
+
+The API requests a fresh access token for each email. Local development defaults to SMTP when all Gmail variables are empty. Render does not use SMTP. The startup log confirms configuration only. Verify delivery through registration and recovery with your own inbox.

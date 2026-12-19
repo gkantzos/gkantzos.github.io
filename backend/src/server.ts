@@ -2,10 +2,10 @@ import "dotenv/config";
 import { app } from "./app.js";
 import { secret } from "./middleware/http.js";
 import { connect } from "./config/database.js";
-import { setupSMTP } from "./services/smtp.js";
+import { setupEmail } from "./services/gmail.js";
 try {
   secret();
-  setupSMTP();
+  setupEmail();
   await connect(process.env.MONGODB_URI ?? "");
   const port = Number(process.env.PORT || 4000);
   const host = process.env.RENDER || process.env.HOST === "0.0.0.0" ? "0.0.0.0" : "localhost";
