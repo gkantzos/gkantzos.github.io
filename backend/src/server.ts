@@ -7,9 +7,9 @@ try {
   secret();
   setupSMTP();
   await connect(process.env.MONGODB_URI ?? "");
-  app.listen(4000, "localhost", () =>
-    console.log("MovieTime API http://localhost:4000"),
-  );
+  const port = Number(process.env.PORT || 4000);
+  const host = process.env.RENDER ? "0.0.0.0" : "localhost";
+  app.listen(port, host, () => console.log("MovieTime API listening on", port));
 } catch (error) {
   console.error(
     "Startup failed. Check JWT_SECRET, MONGODB_URI and Atlas access.",
