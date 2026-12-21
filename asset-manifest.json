@@ -1,12 +1,12 @@
 {
   "files": {
-    "main.css": "/static/css/main.49945416.css",
-    "main.js": "/static/js/main.e687c5bc.js",
+    "main.css": "/static/css/main.e7c612f8.css",
+    "main.js": "/static/js/main.a0811868.js",
     "static/media/moviesite logo.png": "/static/media/moviesite logo.21516221bc7344be00d4.png",
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.49945416.css",
-    "static/js/main.e687c5bc.js"
+    "static/css/main.e7c612f8.css",
+    "static/js/main.a0811868.js"
   ]
 }
