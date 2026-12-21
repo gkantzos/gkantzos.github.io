@@ -1,3 +1,4 @@
+import { NewPassword, passwordIssue } from "./NewPassword";
 import { ProfileFields, initial } from "../LoginButton/Profile";
 import SocialLogin from "./SocialLogin";
 import { API_BASE } from '../../backend';
@@ -106,7 +107,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setSuccess(data.message);
-      setMode('reset');
+      setPassword(''); setConfirmPassword(''); setMode('reset');
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -194,10 +195,9 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
               {success && <div role="status" className={styles.success}>{success}</div>}
               <div className={styles.inputGroup}>
                 <Input className={styles.input} type="text" inputMode="numeric" autoComplete="one-time-code" placeholder="Κωδικός επαναφοράς" value={code} onChange={e => setCode(e.target.value)} maxLength={6} />
-                <Input className={styles.input} type="password" autoComplete="new-password" placeholder="Νέος κωδικός" value={password} onChange={e => setPassword(e.target.value)} />
-                <Input className={styles.input} type="password" autoComplete="new-password" placeholder="Επιβεβαίωση νέου κωδικού" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
+                <NewPassword value={password} repeat={confirmPassword} change={v=>{setPassword(v);setError("");}} confirm={v=>{setConfirmPassword(v);setError("");}} />
               </div>
-              <Button className={styles.submitButton} onClick={handleResetPassword} disabled={loading || code.length !== 6 || !password || password !== confirmPassword}>
+              <Button className={styles.submitButton} onClick={handleResetPassword} disabled={loading || code.length !== 6 || !!passwordIssue(password) || password !== confirmPassword}>
                 {loading ? '...' : 'Αλλαγή κωδικού'}
               </Button>
             </>
@@ -234,28 +234,13 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                 />
-                <Input
-                  className={styles.input}
-                  type="password" autoComplete={mode === "login" ? "current-password" : "new-password"}
-                  placeholder="Κωδικός"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                />
-                {mode === 'register' && (
-                  <Input
-                    className={styles.input}
-                    type="password" autoComplete="new-password"
-                    placeholder="Επιβεβαίωση κωδικού"
-                    value={confirmPassword}
-                    onChange={e => setConfirmPassword(e.target.value)}
-                  />
-                )}
+                {mode === "register" ? <NewPassword value={password} repeat={confirmPassword} change={v=>{setPassword(v);setError("");}} confirm={v=>{setConfirmPassword(v);setError("");}} /> : <Input className={styles.input} type="password" autoComplete="current-password" placeholder="Κωδικός πρόσβασης" value={password} onChange={e => setPassword(e.target.value)} />}
               </div>
 
               <Button
                 className={styles.submitButton}
                 onClick={mode === 'login' ? handleLogin : handleRegister}
-                disabled={loading || !email || !password || (mode === 'register' && password !== confirmPassword)}
+                disabled={loading || !email || !password || (mode === 'register' && (!!passwordIssue(password) || password !== confirmPassword))}
               >
                 {loading ? '...' : mode === 'login' ? 'Σύνδεση' : 'Εγγραφή'}
               </Button>

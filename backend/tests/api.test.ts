@@ -33,6 +33,12 @@ test("MovieTime API", async (t) => {
   configureEmail(async (_, c) => {
     code = c;
   });
+  await t.test("specific password feedback", async () => {
+    for (const [password, message] of [["1234567","8 χαρακτήρες"], ["α".repeat(37),"72 bytes"]]) {
+      const result = await api.post("/api/auth/register").send({...account,password}).expect(400);
+      assert.ok(result.body.error.includes(message));
+    }
+  });
   await t.test("verification, login, reset and JWT revocation", async () => {
     await api.post("/api/auth/register").send(account).expect(200);
     assert.match(code, /^\d{6}$/);

@@ -226,3 +226,8 @@
 .social button {display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:#0d2027;color:white;border:1px solid #34717c;border-radius:12px;cursor:pointer;padding:6px;font-size:14px}
 .social button:is(:hover,:focus-visible){border-color:#00bcd4;color:#96eef7}
 .social button:disabled{opacity:.6;cursor:wait}
+
+.tip {display:flex;align-items:flex-start;gap:8px;margin-top:-8px;text-align:left;color:#99eaf4;font-size:13px;line-height:1.45}
+.tip svg {flex:none;margin-top:2px}
+.tip[data-error=true] {color:#ffabb2}
+.input[aria-invalid=true] {border-color:#ff7786}

@@ -11,11 +11,14 @@ import { mailer } from "../services/email.js";
 const address = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
 });
-const password = z
-  .string()
-  .min(8)
-  .refine((p) => Buffer.byteLength(p) <= 72);
-const credentials = address.extend({ password });
+function newPassword(body: unknown) {
+  const { password } = z.object({password: z.string()}).parse(body);
+  if (Array.from(password).length < 8)
+    throw new Failure(400, "Ο κωδικός είναι πολύ μικρός. Χρειάζονται τουλάχιστον 8 χαρακτήρες.");
+  if (Buffer.byteLength(password) > 72)
+    throw new Failure(400, "Ο κωδικός ξεπερνά τα 72 bytes. Μείωσε το μήκος του.");
+  return password;
+}
 const digest = (email: string, kind: string, code: string) =>
   createHmac("sha256", secret())
     .update([email, kind, code].join("|"))
@@ -38,7 +41,7 @@ export const issue =
   async (req, res) => {
     const { email } = address.parse(req.body);
     const register = kind === "verification";
-    const pass = register ? credentials.parse(req.body).password : null;
+    const pass = register ? newPassword(req.body) : null;
     const details = register ? personal.partial().parse(req.body.profile ?? {}) : {};
     const send = mailer();
     const code = randomInt(1000000).toString().padStart(6, "0");
@@ -103,7 +106,7 @@ export const complete =
       .extend({ code: z.string().regex(/^\d{6}$/) })
       .parse(req.body);
     const reset = kind === "recovery";
-    const pass = reset ? credentials.parse(req.body).password : null;
+    const pass = reset ? newPassword(req.body) : null;
     const key = kind + ".digest";
     const value = digest(email, kind, code);
     const filter = {
