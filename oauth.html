@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<title>MovieTime</title><body style="background:#071314;color:white">Επιστροφή στο MovieTime…
+<script>
+const params = new URLSearchParams(location.search);
+history.replaceState(null, '', location.pathname);
+const state = params.get('state');
+if (state && /^[a-f0-9]{64}$/.test(state)) {
+  const channel = new BroadcastChannel('movietime-' + state);
+  channel.postMessage({ state, code: params.get('code') });
+  channel.close();
+}
+window.close();
+</script></body></html>
