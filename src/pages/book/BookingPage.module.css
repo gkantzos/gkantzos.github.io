@@ -640,3 +640,12 @@
     gap: 15px;
   }
 }
+
+
+@media(max-width:760px){
+.modal {padding:16px;width:96vw}
+.seatsContainer {overflow-x:auto;perspective:none;padding-bottom:10px}
+.seatRow {width:max-content;min-width:100%;transform:none!important}
+.seat {width:30px;height:30px;flex:none;padding:0}
+.rowLabel {color:#ccc}
+}

@@ -7,6 +7,8 @@ export async function profile(id: Types.ObjectId) {
   const user = await User.findById(id).lean().orFail();
   const points = user.points ?? 0;
   return {
+    firstName: user.firstName ?? "", lastName: user.lastName ?? "",
+    nickname: user.nickname ?? "", avatar: user.avatar ?? "orbit",
     points,
     ticketsBooked: user.ticketsBooked ?? 0,
     claimedRewards: (user.claimedRewards ?? []).map(

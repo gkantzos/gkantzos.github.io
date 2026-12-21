@@ -198,3 +198,13 @@
 }
 
 .filters { display:flex; justify-content:center; gap:12px; margin:-18px 0 28px; padding:13px; border:1px solid rgba(0,188,212,.16); border-radius:16px; background:linear-gradient(135deg,rgba(0,188,212,.08),rgba(134,44,44,.09)); box-shadow:0 8px 28px rgba(0,0,0,.18); }.filters input,.filters select { padding:11px 14px; border:1px solid rgba(0,188,212,.42); border-radius:10px; background:rgba(8,14,20,.75); color:#eafcff; font-family:'Poppins','Mona Sans',sans-serif; font-size:13px; outline:none; transition:border-color .2s,box-shadow .2s; }.filters input::placeholder { color:#7da4a8; }.filters input:focus,.filters select:focus { border-color:#00e5ff; box-shadow:0 0 0 3px rgba(0,188,212,.13); }.filters select { cursor:pointer; color:#b9f6ff; }.filters option { color:#eafcff; background:#102124; }.filters input { width:280px; }.favoriteMessage { text-align:center; color:#ffb4b4; margin:-15px 0 15px; font-size:13px; } @media(max-width:600px){.filters{flex-direction:column;align-items:stretch}.filters input{width:auto}}
+
+
+@media(max-width:1023px){
+.containerWide {width:100%;padding:0;overflow:visible}
+.background {padding:40px 12px}
+.filters {margin:0 0 20px}
+.filters input,.filters select {max-width:100%}
+}
+
+.containerWide { width:100%; }

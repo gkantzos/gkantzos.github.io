@@ -1,3 +1,4 @@
+import { personal } from "../config/personal.js";
 import type { RequestHandler } from "express";
 import { randomInt, createHmac, createHash } from "node:crypto";
 import bcrypt from "bcrypt";
@@ -20,7 +21,7 @@ const digest = (email: string, kind: string, code: string) =>
     .update([email, kind, code].join("|"))
     .digest("hex");
 const invalid = new Failure(400, "Ο κωδικός είναι άκυρος ή έληξε.");
-const tokenFor = (user: {
+export const tokenFor = (user: {
   email: string;
   _id: unknown;
   sessionVersion?: number | null;
@@ -38,6 +39,7 @@ export const issue =
     const { email } = address.parse(req.body);
     const register = kind === "verification";
     const pass = register ? credentials.parse(req.body).password : null;
+    const details = register ? personal.partial().parse(req.body.profile ?? {}) : {};
     const send = mailer();
     const code = randomInt(1000000).toString().padStart(6, "0");
     const challenge = {
@@ -57,6 +59,7 @@ export const issue =
               .digest("hex")
               .slice(0, 24),
             email,
+            ...details,
             passwordHash,
             isVerified: false,
             verification: challenge,
@@ -77,7 +80,7 @@ export const issue =
             isVerified: false,
             "verification.digest": user.verification.digest,
           },
-          { $set: { passwordHash, verification: challenge } },
+          { $set: { firstName:"", lastName:"", nickname:"", avatar:"orbit", ...details, passwordHash, verification: challenge } },
         );
         deliver = !!result.matchedCount;
       }

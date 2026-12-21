@@ -383,3 +383,5 @@
 }
 
 /* Υπόλοιπο CSS όπως πχ showMoreButton, tabs κτλ. να παραμείνει ως έχει */
+
+@media (max-width: 1280px){.capacityWrapper{margin:0;gap:14px;justify-content:center;flex-wrap:wrap}.capacityPanel{box-sizing:border-box;max-width:100%}.tabs{margin-inline:0;justify-content:center;flex-wrap:wrap;gap:10px}}

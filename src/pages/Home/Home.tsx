@@ -1,3 +1,4 @@
+import { capacity, cinemaLayouts } from '../../cinemas';
 import { API_BASE } from '../../backend';
 import { Button } from '../../components/ui';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -89,15 +90,15 @@ const Home: React.FC = () => {
         <div className={styles.capacityPanel}>
           <div className={styles.capacityCard}>
             <h2>Star Avenue</h2>
-            <p className={styles.seats}>2757 Seats</p>
-            <p className={styles.halls}>9 Halls</p>
+            <p className={styles.seats}>{capacity('StarAvenue')} Seats</p>
+            <p className={styles.halls}>{cinemaLayouts.StarAvenue.halls} Halls</p>
           </div>
         </div>
         <div className={styles.capacityPanel}>
           <div className={styles.capacityCard}>
             <h2>Cinema Boulevard</h2>
-            <p className={styles.seats}>2192 Seats</p>
-            <p className={styles.halls}>8 Halls</p>
+            <p className={styles.seats}>{capacity('CinemaBlvd')} Seats</p>
+            <p className={styles.halls}>{cinemaLayouts.CinemaBlvd.halls} Halls</p>
           </div>
         </div>
       </div>
@@ -107,7 +108,7 @@ const Home: React.FC = () => {
           className={`${styles.tabButton} ${activeTab === 'now' ? styles.active : ''}`}
           onClick={() => setActiveTab('now')}
         >
-          PLAYING NOW
+          POPULAR
         </Button>
         <Button aria-pressed={activeTab === 'upcoming'}
           className={`${styles.tabButton} ${activeTab === 'upcoming' ? styles.active : ''}`}

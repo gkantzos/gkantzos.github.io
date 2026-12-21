@@ -45,6 +45,7 @@ const Movies: React.FC = () => {
   useScreen();
   const navigate = useNavigate();
   const { isLoggedIn, token } = useAuth();
+  const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
   const [search, setSearch] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('all');
   const [favoriteMovieIds, setFavoriteMovieIds] = useState<number[]>([]);
@@ -54,7 +55,9 @@ const Movies: React.FC = () => {
   useEffect(() => {
     fetchPopularMovies()
       .then((data: any) => {
-        if (!data.results || data.results.length === 0) {
+        if (!Array.isArray(data.results)) throw new Error("Invalid catalog");
+        setCatalogStatus("ready");
+        if (data.results.length === 0) {
           setMovies([]);
           return;
         }
@@ -69,6 +72,7 @@ const Movies: React.FC = () => {
         setMovies(adaptedMovies);
       })
       .catch(() => {
+        setCatalogStatus("error");
         setMovies([]);
       });
   }, []);
@@ -109,7 +113,7 @@ const Movies: React.FC = () => {
       <div className={styles.containerWide}>
         <div className={styles.header}>
           <h1 className={styles.title}>Popular movies</h1>
-          <p className={styles.subtitle}>Browse through the trending titles currently playing in cinemas.</p>
+          <p className={styles.subtitle}>Explore popular titles by name or genre.</p>
         </div>
 
         <div className={styles.filters}>
@@ -119,7 +123,7 @@ const Movies: React.FC = () => {
         {favoriteMessage && <p className={styles.favoriteMessage}>{favoriteMessage}</p>}
 
         <div>
-          {filteredMovies.length > 0 ? (
+          {catalogStatus === "loading" ? <p role="status">Φόρτωση ταινιών…</p> : catalogStatus === "error" ? <p role="alert">Δεν ήταν δυνατή η φόρτωση του καταλόγου. Δοκιμάστε ξανά.</p> : filteredMovies.length > 0 ? (
             <Cards movies={filteredMovies} onCardClick={handleCardClick} favoriteMovieIds={favoriteMovieIds} onToggleFavorite={toggleFavorite} />
           ) : (
             <div className={styles.noMovies}>Δεν βρέθηκαν ταινίες</div>

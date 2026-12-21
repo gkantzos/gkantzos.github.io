@@ -24,7 +24,7 @@ const App: React.FC = () => (
           <ScrollToTop />
           <LoginButton />
           <div style={{ display: 'flex', minHeight: '100vh', flexDirection: 'column', position: 'relative', zIndex: 1 }}>
-            <div style={{ display: 'flex', flex: 1, minWidth: 0 }}>
+            <div className="cinema-layout">
               <Sidebar />
               <div style={{ flex: 1, minWidth: 0, overflowX: 'hidden' }}>
                 <Routes>

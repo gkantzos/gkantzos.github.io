@@ -51,3 +51,40 @@
   background: rgba(134, 44, 44, 0.1);
   border-color: #ff5252;
 }
+
+@media(max-width:1023px){
+.wrapper {position:relative; top:auto;right:auto; justify-content:flex-end; background:#121212; padding:10px 12px}
+.wrapper::before {content:"MovieTime";color:#ff5252; font-weight:700; margin-right:auto}
+.userEmail {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.loginButton,.logoutButton {font-size:11px;padding:8px 10px;flex-shrink:0}
+}
+
+.account,.close {border:0;cursor:pointer;color:white;background:#10181ef5}
+.account {display:flex;align-items:center;text-align:left;gap:10px;padding:5px 14px 5px 5px;border-radius:32px;border:1px solid #28525b;min-width:0}
+.account:hover,.account:focus-visible {border-color:#00bcd4}
+.account span {min-width:0;max-width:185px}
+.account strong,.account small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account strong {color:#82ecfa;font-size:14px}
+.account small {font-size:12px;color:#c1cbd2}
+.portrait {display:block;width:40px;height:40px;border-radius:50%;flex:none}
+.actor,.eyes {transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.actor {animation:floatActor 3s ease-in-out infinite}
+.eyes {animation:blink 4s infinite}
+.cast button:nth-child(even) .actor {animation-delay:-1.3s}
+.cast button:nth-child(3n) .eyes {animation-delay:-2s}
+}
+@keyframes floatActor {50%{transform:translateY(-3px) rotate(5deg)}}
+@keyframes blink {0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.07)}}
+.overlay {position:fixed;inset:0;display:grid;place-items:center;z-index:3000;background:#000b;backdrop-filter:blur(6px)}
+.panel {position:relative;box-sizing:border-box;width:min(94vw,440px);max-height:92dvh;overflow:auto;background:var(--cinema-panel);color:white;padding:24px;border:1px solid #28525b;border-radius:20px}
+.close {position:absolute;right:16px;top:16px;padding:8px;border-radius:50%}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;text-align:left}
+.fields label {font-size:13px;color:#c2dfe4}
+.fields label:last-of-type,.cast {grid-column:1/-1}
+.fields input {display:block;width:100%;margin-top:5px;box-sizing:border-box;padding:10px;color:white;background:#081116;border:1px solid #38535e;border-radius:9px;font-size:16px}
+.cast {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px 0}
+.cast button {border-radius:50%;padding:2px;background:none;border:2px solid transparent;cursor:pointer}
+.cast button[aria-pressed=true],.cast button:hover {border-color:#00bcd4}
+.cast .portrait {width:100%;height:auto}
+@media(max-width:480px){.cast{grid-template-columns:repeat(3,52px);justify-content:center}.wrapper::before{font-size:12px}.account{gap:5px;padding-right:6px}.portrait{width:32px;height:32px}.wrapper{gap:5px}}

@@ -1,3 +1,4 @@
+import { personal } from "../config/personal.js";
 import type { RequestHandler } from "express";
 import { movie } from "../config/cinemas.js";
 import { User } from "../models/index.js";
@@ -24,4 +25,10 @@ export const favorites: RequestHandler = async (req, res) => {
     ids = updated.favoriteMovieIds;
   }
   res.json({ favoriteMovieIds: ids ?? [] });
+};
+
+export const updateProfile: RequestHandler = async (req, res) => {
+  const fields = personal.parse(req.body);
+  await User.findByIdAndUpdate(res.locals.user._id, { $set: fields }).orFail();
+  res.json(fields);
 };

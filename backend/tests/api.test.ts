@@ -58,6 +58,20 @@ test("MovieTime API", async (t) => {
       (await api.post("/api/auth/login").send(account).expect(200)).body.token;
   });
   const signed = (r: any) => r.set("Authorization", auth);
+  await t.test("profile editing and field restrictions", async () => {
+    const url = "/api/auth/profile";
+    const fields = { firstName:"Άννα", lastName:"Κ.", nickname:"Cine", avatar:"boo" };
+    await api.patch(url).send(fields).expect(401);
+    await signed(api.patch(url)).send({...fields, points:500}).expect(400);
+    await signed(api.patch(url)).send({...fields, avatar:"bad"}).expect(400);
+    for (const avatar of ["orbit","noir","luna","ember","boo","rex","panda","wizard","bunny","pirate","alien","popcorn"]) {
+      await signed(api.patch(url)).send({...fields, avatar}).expect(200);
+      assert.equal((await signed(api.get(url))).body.avatar, avatar);
+    }
+    await signed(api.patch(url)).send(fields).expect(200);
+    const {body} = await signed(api.get(url)).expect(200);
+    for (const [k,v] of Object.entries(fields)) assert.equal(body[k],v);
+  });
   await t.test("favorites", async () => {
     for (let i = 0; i < 2; i++)
       await signed(api.post("/api/auth/favorites/22")).expect(200, {
@@ -134,5 +148,35 @@ test("MovieTime API", async (t) => {
     await reserve([5]).expect(201);
     await cancel().expect(422);
     assert.equal((await Show.findById(showId))?.seats[5], false);
+  });
+  await t.test("OAuth identity, verified email and account collisions", async (t) => {
+    const body = {code:"fake", verifier:"x".repeat(64)};
+    let verified = true, email = "social@example.org";
+    t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+      if (url.endsWith("token")) {
+        assert.equal((init.body as URLSearchParams).get("code_verifier"),body.verifier);
+        return Response.json({access_token:"test"});
+      }
+      if (url.endsWith("/emails")) return Response.json([{primary:true, verified, email}]);
+      return Response.json({sub:"test", id:123, email, email_verified:verified});
+    });
+    for (const provider of ["google", "github"]) {
+      const prefix = provider.toUpperCase()+"_LOGIN_";
+      process.env[prefix+"CLIENT_ID"]="test";
+      process.env[prefix+"CLIENT_SECRET"]="test-secret";
+      const url = "/api/auth/oauth/"+provider;
+      const config = await api.get(url).expect(200);
+      assert.deepEqual(Object.keys(config.body).sort(), ["id","redirect"]);
+      verified = false;
+      await api.post(url).send(body).expect(401);
+      verified = true;
+      email = account.email;
+      await api.post(url).send(body).expect(409);
+      email = provider+"@example.org";
+      await api.post(url).send(body).expect(200);
+      const result = await api.post(url).send(body).expect(200);
+      await api.get("/api/auth/profile").set("Authorization","Bearer "+result.body.token).expect(200);
+      assert.equal(await User.countDocuments({email}),1);
+    }
   });
 });

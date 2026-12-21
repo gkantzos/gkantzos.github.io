@@ -1,3 +1,4 @@
+import { cinemaLayouts } from '../../cinemas';
 import { API_BASE } from '../../backend';
 import { Button, Input, DialogTitle, Modal } from '../../components/ui';
 import React, { useEffect, useState, JSX } from 'react';
@@ -30,32 +31,6 @@ interface MovieDetails {
 const SeatIcon = ({ color }: { color: string }) => (
   <Armchair size={18} color={color} />
 );
-
-const cinemaLayouts: Record<string, {
-  name: string;
-  location: string;
-  rows: number;
-  leftSeats: number;
-  centerSeats: number;
-  rightSeats: number;
-}> = {
-  StarAvenue: {
-    name: 'Star Avenue',
-    location: 'Los Angeles',
-    rows: 18,
-    leftSeats: 3,
-    centerSeats: 11,
-    rightSeats: 3,
-  },
-  CinemaBlvd: {
-    name: 'Cinema Boulevard',
-    location: 'New York',
-    rows: 16,
-    leftSeats: 3,
-    centerSeats: 11,
-    rightSeats: 3,
-  }
-};
 
 const ROWS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R'];
 
@@ -117,7 +92,7 @@ const BookingPage: React.FC = () => {
   useEffect(() => {
     if (selectedDate && shows.length > 0) {
       setFilteredShows(shows.filter(s => s.date === selectedDate));
-      setSelectedShow(null);
+      setSelectedShow(current => shows.find(show => show.date === selectedDate && show._id === current?._id) ?? null);
     }
   }, [selectedDate, shows]);
 
@@ -493,7 +468,7 @@ const BookingPage: React.FC = () => {
               </div>
             )}
 
-            {bookingError && <div className={styles.bookingError}>{bookingError}</div>}
+            {bookingError && <div role="alert" className={styles.bookingError}>{bookingError}</div>}
 
             <Button
               className={styles.confirmButton}

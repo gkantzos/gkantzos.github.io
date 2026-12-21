@@ -10,6 +10,8 @@ export const User = model(
   new Schema(
     {
       email: { type: String, required: true },
+      firstName: String, lastName: String, nickname: String, avatar: String,
+      socialId: String,
       passwordHash: String,
       password: String,
       isVerified: Boolean,

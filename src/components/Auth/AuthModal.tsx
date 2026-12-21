@@ -1,3 +1,5 @@
+import { ProfileFields, initial } from "../LoginButton/Profile";
+import SocialLogin from "./SocialLogin";
 import { API_BASE } from '../../backend';
 import { Button, Input, DialogTitle, Modal } from '../ui';
 import { X } from 'lucide-react';
@@ -19,6 +21,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
   const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [profile,setProfile] = useState(initial);
   const [confirmPassword, setConfirmPassword] = useState('');
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
@@ -57,7 +60,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
       const res = await fetch(API_BASE + '/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email, password, profile })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -217,10 +220,12 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
                   Εγγραφή
                 </Button>
               </div>
+              <SocialLogin loading={loading} busy={setLoading} error={setError} done={(email, token) => { login(email, token); onAuthenticated?.(token); onClose(); }} />
 
               {error && <div role="alert" className={styles.error}>{error}</div>}
               {success && <div role="status" className={styles.success}>{success}</div>}
 
+              {mode === "register" && <ProfileFields value={profile} change={setProfile}/>}
               <div className={styles.inputGroup}>
                 <Input
                   className={styles.input}
@@ -256,7 +261,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
               </Button>
 
               {mode === 'login' && (
-                <Button className={styles.forgotButton} onClick={() => { setMode('forgot'); setError(''); setSuccess(''); }}>
+                <Button disabled={loading} className={styles.forgotButton} onClick={() => { setMode('forgot'); setError(''); setSuccess(''); }}>
                   Ξεχάσατε τον κωδικό σας;
                 </Button>
               )}
@@ -264,7 +269,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
               {showGuest && (
                 <>
                   <div className={styles.divider}>ή</div>
-                  <Button className={styles.guestButton} onClick={onGuest}>
+                  <Button disabled={loading} className={styles.guestButton} onClick={onGuest}>
                     Συνέχεια ως επισκέπτης
                   </Button>
                 </>

@@ -98,16 +98,7 @@ if (!trailer) {
               </div>
 
               <div className={styles.cardContent}>
-                {onToggleFavorite && (
-                  <Button
-                    className={`${styles.favoriteButton} ${favoriteMovieIds.includes(movie.id) ? styles.favoriteActive : ''}`}
-                    onClick={event => { event.stopPropagation(); onToggleFavorite(movie.id); }}
-                    aria-pressed={favoriteMovieIds.includes(movie.id)} aria-label={movie.title + " · Αγαπημένα"}
-                    title={favoriteMovieIds.includes(movie.id) ? 'Αφαίρεση από αγαπημένα' : 'Προσθήκη στα αγαπημένα'}
-                  >
-                    <Heart size={19} fill={favoriteMovieIds.includes(movie.id) ? 'currentColor' : 'none'} />
-                  </Button>
-                )}
+                
                 <p><strong>Description:</strong></p>
                 <p>{truncate(movie.overview, getMaxWords())}</p>
                 <h3>
@@ -140,6 +131,16 @@ if (!trailer) {
                 )}
               </div>
             </div>
+            {onToggleFavorite && (
+                  <Button
+                    className={`${styles.favoriteButton} ${favoriteMovieIds.includes(movie.id) ? styles.favoriteActive : ''}`}
+                    onClick={event => { event.stopPropagation(); onToggleFavorite(movie.id); }}
+                    aria-pressed={favoriteMovieIds.includes(movie.id)} aria-label={movie.title + " · Αγαπημένα"}
+                    title={favoriteMovieIds.includes(movie.id) ? 'Αφαίρεση από αγαπημένα' : 'Προσθήκη στα αγαπημένα'}
+                  >
+                    <Heart size={19} fill={favoriteMovieIds.includes(movie.id) ? 'currentColor' : 'none'} />
+                  </Button>
+                )}
             <div className={styles.titleUnder}>{movie.title}</div>
           </div>
         );

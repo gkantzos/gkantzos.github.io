@@ -1,8 +1,9 @@
+import { options, exchange } from "../controllers/oauth.js";
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { authenticate } from "../middleware/http.js";
 import { issue, login, complete } from "../controllers/auth.js";
-import { getProfile, favorites, claimReward } from "../controllers/account.js";
+import { updateProfile, getProfile, favorites, claimReward } from "../controllers/account.js";
 import { generate, shows } from "../controllers/shows.js";
 import { book, history, cancel } from "../controllers/bookings.js";
 const limit = (limit: number) =>
@@ -19,7 +20,10 @@ api.post("/auth/register", send, issue("verification"));
 api.post("/auth/verify", check, complete("verification"));
 api.post("/auth/forgot-password", send, issue("recovery"));
 api.post("/auth/reset-password", check, complete("recovery"));
+api.get("/auth/oauth/:provider", check, options);
+api.post("/auth/oauth/:provider", check, exchange);
 api.post("/auth/login", check, login);
+api.patch("/auth/profile", auth, updateProfile);
 api.get("/auth/profile", auth, getProfile);
 api.get("/auth/favorites", auth, favorites);
 api.post("/auth/favorites/:id", auth, favorites);
