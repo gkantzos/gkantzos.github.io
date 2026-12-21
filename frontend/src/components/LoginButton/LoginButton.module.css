@@ -1,0 +1,131 @@
+.wrapper {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loginButton {
+  background: linear-gradient(135deg, rgba(0, 188, 212, 0.8) 0%, rgba(0, 188, 212, 0.6) 100%);
+  border: 1px solid rgba(0, 188, 212, 0.3);
+  color: #ffffff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.loginButton:hover {
+  background: linear-gradient(135deg, rgba(0, 188, 212, 1) 0%, rgba(0, 151, 167, 1) 100%);
+  box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+}
+
+.logoutButton {
+  background: transparent;
+  border: 1px solid rgba(134, 44, 44, 0.5);
+  color: #ff5252;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.logoutButton:hover {
+  background: rgba(134, 44, 44, 0.1);
+  border-color: #ff5252;
+}
+
+.homeLink {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .wrapper {
+    position: relative;
+    top: auto;
+    right: auto;
+    justify-content: flex-end;
+    background: #121212;
+    padding: 10px 12px;
+  }
+  .homeLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: #ff5252;
+    font-weight: 700;
+    margin-right: auto;
+  }
+
+  .loginButton,
+  .logoutButton {
+    font-size: 11px;
+    padding: 8px 10px;
+    flex-shrink: 0;
+  }
+}
+
+.account {
+  border: 0;
+  cursor: pointer;
+  color: white;
+  background: #10181ef5;
+}
+.account {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 32px;
+  border: 1px solid #28525b;
+  min-width: 0;
+}
+.account:hover,
+.account:focus-visible {
+  border-color: #00bcd4;
+}
+.account span {
+  min-width: 0;
+  max-width: 185px;
+}
+.account strong,
+.account small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account strong {
+  color: #82ecfa;
+  font-size: 14px;
+}
+.account small {
+  font-size: 12px;
+  color: #c1cbd2;
+}
+@media (max-width: 480px) {
+  .homeLink {
+    font-size: 12px;
+  }
+  .account {
+    gap: 5px;
+    padding-right: 6px;
+  }
+  .wrapper {
+    gap: 5px;
+  }
+}

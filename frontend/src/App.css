@@ -1,0 +1,23 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+.page-content {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+}
+.cinema-layout {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: clip;
+}
+@media (max-width: 1023px) {
+  .cinema-layout {
+    flex-direction: column;
+  }
+}

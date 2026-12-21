@@ -6,7 +6,7 @@ Run commands in the backend folder using PowerShell. Node 26 and npm 11 were use
 2. Enter your Atlas URI in MONGODB_URI. Use the Atlas application connection string with URL-encoded credentials, allow the current IP in Atlas and grant access only to movietime. The application explicitly selects that database. Never commit or share .env.
 3. Set SMTP_HOST, SMTP_PORT (587 for STARTTLS or 465 for implicit TLS), SMTP_USER, SMTP_PASS and SMTP_FROM (authorized sender). Quote values containing #. Without these settings registration and recovery return 503. Verification and recovery codes expire in ten minutes with five attempts. A repeated registration for a pending account issues a new code. JWTs expire after one day.
 4. Run `npm.cmd run inspect` before using existing data. It reports sampled field names and types and index keys without document values. Review users, bookings and shows for compatibility. No automatic index creation, resets, migrations or startup seeding. Back up the database before enabling writes. Prefer a staging copy first.
-5. Run `npm.cmd run dev` for http://localhost:4000. Start React separately from the parent directory using `npm.cmd start`. CORS permits http://localhost:3000. Alternatively run `npm.cmd run build` then `npm.cmd start` in backend.
+5. Run `npm.cmd run dev` for http://localhost:4000. Start React separately from `../frontend` using `npm.cmd start`. CORS permits http://localhost:3000. Alternatively run `npm.cmd run build` then `npm.cmd start` in backend.
 6. Run `npm.cmd test` for a disposable local replica set with a fake mailer. The first run downloads MongoDB. Tests ignore Atlas and SMTP credentials.
 
 ## Compatibility

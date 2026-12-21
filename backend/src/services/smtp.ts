@@ -1,5 +1,5 @@
-import nodemailer from "nodemailer";
-import { configureEmail } from "./email.js";
+import nodemailer from 'nodemailer';
+import { configureEmail } from './email.js';
 export function setupSMTP() {
   const {
     SMTP_HOST: host,
@@ -9,7 +9,7 @@ export function setupSMTP() {
     SMTP_FROM: from,
   } = process.env;
   if (!host || !user || !pass || !from) {
-    console.warn("SMTP not configured. Registration and recovery unavailable.");
+    console.warn('SMTP not configured. Registration and recovery unavailable.');
     return;
   }
   const port = Number(SMTP_PORT || 587);
@@ -21,18 +21,17 @@ export function setupSMTP() {
     auth: { user, pass },
   });
   configureEmail(async (to, code, kind) => {
-    const subject =
-      kind === "verification" ? "Επαλήθευση email" : "Επαναφορά κωδικού";
+    const subject = kind === 'verification' ? 'Επαλήθευση email' : 'Επαναφορά κωδικού';
     await transport.sendMail({
       from,
       to,
-      subject: "MovieTime | " + subject,
+      subject: 'MovieTime | ' + subject,
       text:
-        "MovieTime — " +
+        'MovieTime — ' +
         subject +
-        "\n\nΚωδικός: " +
+        '\n\nΚωδικός: ' +
         code +
-        "\nΙσχύει για 10 λεπτά. Μην τον κοινοποιήσετε σε κανέναν.",
+        '\nΙσχύει για 10 λεπτά. Μην τον κοινοποιήσετε σε κανέναν.',
     });
   });
 }

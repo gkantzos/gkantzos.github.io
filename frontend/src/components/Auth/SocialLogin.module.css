@@ -1,0 +1,28 @@
+.social {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.social button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  background: #0d2027;
+  color: white;
+  border: 1px solid #34717c;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 14px;
+}
+.social button:is(:hover, :focus-visible) {
+  border-color: #00bcd4;
+  color: #96eef7;
+}
+.social button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

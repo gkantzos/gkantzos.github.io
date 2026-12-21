@@ -1,4 +1,4 @@
-import { Schema, model, Types } from "mongoose";
+import { Schema, model, Types } from 'mongoose';
 const options = {
   autoIndex: false,
   autoCreate: false,
@@ -6,11 +6,14 @@ const options = {
 } as const;
 const challenge = { digest: String, expires: Date, attempts: Number };
 export const User = model(
-  "User",
+  'User',
   new Schema(
     {
       email: { type: String, required: true },
-      firstName: String, lastName: String, nickname: String, avatar: String,
+      firstName: String,
+      lastName: String,
+      nickname: String,
+      avatar: String,
       socialId: String,
       passwordHash: String,
       password: String,
@@ -39,10 +42,10 @@ export const User = model(
     },
     options,
   ),
-  "users",
+  'users',
 );
 export const Show = model(
-  "Show",
+  'Show',
   new Schema(
     {
       movieId: { type: Number, required: true },
@@ -54,10 +57,10 @@ export const Show = model(
     },
     options,
   ),
-  "shows",
+  'shows',
 );
 export const Booking = model(
-  "Booking",
+  'Booking',
   new Schema(
     {
       userId: Types.ObjectId,
@@ -78,5 +81,5 @@ export const Booking = model(
     },
     options,
   ),
-  "bookings",
+  'bookings',
 );

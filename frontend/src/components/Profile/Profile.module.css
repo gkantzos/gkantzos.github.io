@@ -1,0 +1,99 @@
+.portrait {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: none;
+}
+.actor,
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actor {
+    animation: floatActor 3s ease-in-out infinite;
+  }
+  .eyes {
+    animation: blink 4s infinite;
+  }
+  .cast button:nth-child(even) .actor {
+    animation-delay: -1.3s;
+  }
+  .cast button:nth-child(3n) .eyes {
+    animation-delay: -2s;
+  }
+}
+@keyframes floatActor {
+  50% {
+    transform: translateY(-3px) rotate(5deg);
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.07);
+  }
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+  text-align: left;
+}
+.fields label {
+  font-size: 13px;
+  color: #c2dfe4;
+}
+.fields label:last-of-type,
+.cast {
+  grid-column: 1/-1;
+}
+.fields input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  box-sizing: border-box;
+  padding: 10px;
+  color: white;
+  background: #081116;
+  border: 1px solid #38535e;
+  border-radius: 9px;
+  font-size: 16px;
+}
+.cast {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px 0;
+}
+.cast button {
+  border-radius: 50%;
+  padding: 2px;
+  background: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.cast button[aria-pressed='true'],
+.cast button:hover {
+  border-color: #00bcd4;
+}
+.cast .portrait {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 480px) {
+  .cast {
+    grid-template-columns: repeat(3, 52px);
+    justify-content: center;
+  }
+  .portrait {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,24 +1,24 @@
-import "dotenv/config";
-import mongoose from "mongoose";
+import 'dotenv/config';
+import mongoose from 'mongoose';
 try {
   if (!process.env.MONGODB_URI) throw Error();
   await mongoose.connect(process.env.MONGODB_URI, {
-    dbName: "movietime",
+    dbName: 'movietime',
     autoCreate: false,
     autoIndex: false,
     serverSelectionTimeoutMS: 10000,
   });
-  for (const name of ["users", "bookings", "shows"]) {
+  for (const name of ['users', 'bookings', 'shows']) {
     const col = mongoose.connection.db.collection(name);
     const fields = await col
       .aggregate([
         { $limit: 50 },
-        { $project: { pairs: { $objectToArray: "$$ROOT" } } },
-        { $unwind: "$pairs" },
+        { $project: { pairs: { $objectToArray: '$$ROOT' } } },
+        { $unwind: '$pairs' },
         {
           $group: {
-            _id: "$pairs.k",
-            types: { $addToSet: { $type: "$pairs.v" } },
+            _id: '$pairs.k',
+            types: { $addToSet: { $type: '$pairs.v' } },
           },
         },
       ])
@@ -30,7 +30,7 @@ try {
     );
   }
 } catch {
-  console.error("Check MONGODB_URI, Atlas access and collection names.");
+  console.error('Check MONGODB_URI, Atlas access and collection names.');
   process.exitCode = 1;
 } finally {
   await mongoose.disconnect();
