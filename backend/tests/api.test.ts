@@ -68,15 +68,33 @@ test("MovieTime API", async (t) => {
     const url = "/api/auth/profile";
     const fields = { firstName:"Άννα", lastName:"Κ.", nickname:"Cine", avatar:"boo" };
     await api.patch(url).send(fields).expect(401);
-    await signed(api.patch(url)).send({...fields, points:500}).expect(400);
-    await signed(api.patch(url)).send({...fields, avatar:"bad"}).expect(400);
-    for (const avatar of ["orbit","noir","luna","ember","boo","rex","panda","wizard","bunny","pirate","alien","popcorn"]) {
-      await signed(api.patch(url)).send({...fields, avatar}).expect(200);
+    await signed(api.patch(url)).send(fields).expect(400);
+    await signed(api.patch(url)).send({...fields,currentPassword:"wrong"}).expect(403);
+    const confirmed = {...fields,currentPassword:account.password};
+    await signed(api.patch(url)).send({...confirmed, points:500}).expect(400);
+    await signed(api.patch(url)).send({...confirmed, avatar:"bad"}).expect(400);
+    for (const avatar of ["orbit","noir","luna","ember","rex","panda","wizard","bunny","pirate","alien","popcorn","boo"]) {
+      await signed(api.patch(url)).send({...confirmed, avatar}).expect(200);
       assert.equal((await signed(api.get(url))).body.avatar, avatar);
     }
-    await signed(api.patch(url)).send(fields).expect(200);
+
     const {body} = await signed(api.get(url)).expect(200);
     for (const [k,v] of Object.entries(fields)) assert.equal(body[k],v);
+  });
+  await t.test("password confirmation and rotation", async () => {
+    const change = (currentPassword: string, newPassword: string) =>
+      signed(api.patch("/api/auth/password")).send({currentPassword,newPassword});
+    const next = "another-test-password";
+    await change("wrong",next).expect(403);
+    await change(account.password,"short").expect(400);
+    await change(account.password,account.password).expect(400);
+    const result = await change(account.password,next).expect(200);
+    await signed(api.get("/api/auth/profile")).expect(401);
+    await api.post("/api/auth/login").send(account).expect(401);
+    account.password = next;
+    await api.post("/api/auth/login").send(account).expect(200);
+    auth = "Bearer " + result.body.token;
+    await signed(api.get("/api/auth/profile")).expect(200);
   });
   await t.test("favorites", async () => {
     for (let i = 0; i < 2; i++)

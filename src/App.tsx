@@ -1,3 +1,4 @@
+import AccountPage from "./components/LoginButton/AccountPage";
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ResponsiveProvider } from './Context/ResponsiveContext';
@@ -29,6 +30,7 @@ const App: React.FC = () => (
               <div style={{ flex: 1, minWidth: 0, overflowX: 'hidden' }}>
                 <Routes>
                   <Route path="/" element={<Home />} />
+                  <Route path="/account" element={<AccountPage />} />
                   <Route path="/movies" element={<Movies />} />
                   <Route path="/movie/:id" element={<MovieDetails />} />
                   <Route path="/book/:cinemaName/:movieId" element={<BookingPage />} />

@@ -1,5 +1,6 @@
 import { NewPassword, passwordIssue } from "./NewPassword";
-import { ProfileFields, initial } from "../LoginButton/Profile";
+import { ProfileEditor } from "../LoginButton/AccountPage";
+import { initial } from "../LoginButton/Profile";
 import SocialLogin from "./SocialLogin";
 import { API_BASE } from '../../backend';
 import { Button, Input, DialogTitle, Modal } from '../ui';
@@ -22,7 +23,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
   const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [profile,setProfile] = useState(initial);
+  const [verified,setVerified] = useState<{email:string;token:string}|null>(null);
   const [confirmPassword, setConfirmPassword] = useState('');
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
@@ -51,22 +52,19 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
   };
 
   const handleRegister = async () => {
-    if (password !== confirmPassword) {
-      setError('Οι κωδικοί δεν ταιριάζουν');
-      return;
-    }
+    if(passwordIssue(password)) return;
     setLoading(true);
     setError('');
     try {
       const res = await fetch(API_BASE + '/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, profile })
+        body: JSON.stringify({ email, password })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setSuccess('Στάλθηκε κωδικός επαλήθευσης στο email σας!');
-      setMode('verify');
+      setPassword(''); setMode('verify');
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -85,9 +83,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
-      login(data.email, data.token);
-      onAuthenticated?.(data.token);
-      onClose();
+      setVerified({email:data.email, token:data.token});
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -141,6 +137,20 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
       setLoading(false);
     }
   };
+
+  if (verified) {
+    const finish = () => {
+      login(verified.email, verified.token);
+      onAuthenticated?.(verified.token);
+      onClose();
+    };
+    return <Modal overlay={styles.overlay} className={styles.modal} onClose={onClose}>
+      <Button size="icon" aria-label="Κλείσιμο" className={styles.closeButton} onClick={onClose}><X size={19}/></Button>
+      <DialogTitle className={styles.title}>Το προφίλ σου</DialogTitle>
+      <p className={styles.success}>Το email σου επαληθεύτηκε. Συμπλήρωσε τα στοιχεία σου και επιβεβαίωσε με τον κωδικό που δημιούργησες.</p>
+      <ProfileEditor token={verified.token} details={initial} done={finish} skip={finish}/>
+    </Modal>;
+  }
 
   return (
     <Modal overlay={styles.overlay} className={styles.modal} onClose={onClose}>
@@ -225,7 +235,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
               {error && <div role="alert" className={styles.error}>{error}</div>}
               {success && <div role="status" className={styles.success}>{success}</div>}
 
-              {mode === "register" && <ProfileFields value={profile} change={setProfile}/>}
+              
               <div className={styles.inputGroup}>
                 <Input
                   className={styles.input}
@@ -234,13 +244,13 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, onGuest, onAuthenticated
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                 />
-                {mode === "register" ? <NewPassword value={password} repeat={confirmPassword} change={v=>{setPassword(v);setError("");}} confirm={v=>{setConfirmPassword(v);setError("");}} /> : <Input className={styles.input} type="password" autoComplete="current-password" placeholder="Κωδικός πρόσβασης" value={password} onChange={e => setPassword(e.target.value)} />}
+                {mode === "register" ? <NewPassword single value={password} repeat={confirmPassword} change={v=>{setPassword(v);setError("");}} confirm={v=>{setConfirmPassword(v);setError("");}} /> : <Input className={styles.input} type="password" autoComplete="current-password" placeholder="Κωδικός πρόσβασης" value={password} onChange={e => setPassword(e.target.value)} />}
               </div>
 
               <Button
                 className={styles.submitButton}
                 onClick={mode === 'login' ? handleLogin : handleRegister}
-                disabled={loading || !email || !password || (mode === 'register' && (!!passwordIssue(password) || password !== confirmPassword))}
+                disabled={loading || !email || !password || (mode === 'register' && (!!passwordIssue(password)))}
               >
                 {loading ? '...' : mode === 'login' ? 'Σύνδεση' : 'Εγγραφή'}
               </Button>

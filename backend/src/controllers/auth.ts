@@ -1,4 +1,3 @@
-import { personal } from "../config/personal.js";
 import type { RequestHandler } from "express";
 import { randomInt, createHmac, createHash } from "node:crypto";
 import bcrypt from "bcrypt";
@@ -11,7 +10,7 @@ import { mailer } from "../services/email.js";
 const address = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
 });
-function newPassword(body: unknown) {
+export function newPassword(body: unknown) {
   const { password } = z.object({password: z.string()}).parse(body);
   if (Array.from(password).length < 8)
     throw new Failure(400, "Ο κωδικός είναι πολύ μικρός. Χρειάζονται τουλάχιστον 8 χαρακτήρες.");
@@ -42,7 +41,6 @@ export const issue =
     const { email } = address.parse(req.body);
     const register = kind === "verification";
     const pass = register ? newPassword(req.body) : null;
-    const details = register ? personal.partial().parse(req.body.profile ?? {}) : {};
     const send = mailer();
     const code = randomInt(1000000).toString().padStart(6, "0");
     const challenge = {
@@ -62,7 +60,6 @@ export const issue =
               .digest("hex")
               .slice(0, 24),
             email,
-            ...details,
             passwordHash,
             isVerified: false,
             verification: challenge,
@@ -83,7 +80,7 @@ export const issue =
             isVerified: false,
             "verification.digest": user.verification.digest,
           },
-          { $set: { firstName:"", lastName:"", nickname:"", avatar:"orbit", ...details, passwordHash, verification: challenge } },
+          { $set: { firstName:"", lastName:"", nickname:"", avatar:"orbit", passwordHash, verification: challenge } },
         );
         deliver = !!result.matchedCount;
       }

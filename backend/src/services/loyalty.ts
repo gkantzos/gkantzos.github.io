@@ -7,6 +7,7 @@ export async function profile(id: Types.ObjectId) {
   const user = await User.findById(id).lean().orFail();
   const points = user.points ?? 0;
   return {
+    hasPassword: Boolean(user.passwordHash || user.password),
     firstName: user.firstName ?? "", lastName: user.lastName ?? "",
     nickname: user.nickname ?? "", avatar: user.avatar ?? "orbit",
     points,

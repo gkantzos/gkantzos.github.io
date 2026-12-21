@@ -9,9 +9,9 @@ export function passwordIssue(value: string) {
   return '';
 }
 
-type Props = { value: string; repeat: string; change: (v:string)=>void; confirm: (v:string)=>void };
+type Props = { single?: boolean; value: string; repeat: string; change: (v:string)=>void; confirm: (v:string)=>void };
 
-export function NewPassword({value, repeat, change, confirm}: Props) {
+export function NewPassword({value, repeat, change, confirm, single}: Props) {
   const id = useId();
   const issue = value && passwordIssue(value);
   const mismatch = !!repeat && value !== repeat;
@@ -25,9 +25,9 @@ export function NewPassword({value, repeat, change, confirm}: Props) {
       <span>{issue || (value ? 'Ο κωδικός πληροί τις προϋποθέσεις.' :
         'Χρησιμοποίησε τουλάχιστον 8 χαρακτήρες και έως 72 bytes. Τα ελληνικά γράμματα και τα emoji καταλαμβάνουν περισσότερα bytes από τα λατινικά γράμματα.')}</span>
     </div>
-    <Input className={styles.input} type="password" autoComplete="new-password"
+    {!single && <Input className={styles.input} type="password" autoComplete="new-password"
       placeholder="Επιβεβαίωση κωδικού" value={repeat} aria-invalid={mismatch}
-      aria-describedby={mismatch ? id+'-repeat' : undefined} onChange={e => confirm(e.target.value)} />
+      aria-describedby={mismatch ? id+'-repeat' : undefined} onChange={e => confirm(e.target.value)} />}
     {mismatch && <div role="alert" id={id+'-repeat'} className={styles.tip} data-error="true">
       <CircleAlert aria-hidden size={16}/>Οι δύο κωδικοί δεν ταιριάζουν.
     </div>}

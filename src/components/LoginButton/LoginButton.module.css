@@ -88,3 +88,16 @@
 .cast button[aria-pressed=true],.cast button:hover {border-color:#00bcd4}
 .cast .portrait {width:100%;height:auto}
 @media(max-width:480px){.cast{grid-template-columns:repeat(3,52px);justify-content:center}.wrapper::before{font-size:12px}.account{gap:5px;padding-right:6px}.portrait{width:32px;height:32px}.wrapper{gap:5px}}
+
+.accountPage {margin:auto;max-width:980px;padding:92px clamp(14px,4vw,48px) 48px;color:white;overflow-wrap:anywhere}
+.panels {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:22px;align-items:start}
+.panels section {border:1px solid #28525b;border-radius:20px;padding:clamp(16px,2vw,28px);background:var(--cinema-panel);min-width:0}
+.panels h2 {margin:0;color:#90edf5}
+.panels p {color:#b3c9cf;font-size:14px}
+.editor fieldset {border:0;min-width:0;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.editor fieldset>input {padding:12px;border:1px solid #38535e;border-radius:10px;background:#081116;color:#fff;font-size:16px;min-width:0}
+.editor fieldset>input:focus {outline:2px solid #00bcd4}
+.editor [role=alert] {color:#ffabb2}
+.editor [role=status] {color:#90edf5}
+.skip {background:transparent;color:#9ce8ed;cursor:pointer;border:none;padding:10px}
+@media(max-width:1023px){.accountPage{padding-top:18px}}
