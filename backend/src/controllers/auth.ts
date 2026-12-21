@@ -12,10 +12,11 @@ const address = z.object({
 });
 export function newPassword(body: unknown) {
   const { password } = z.object({password: z.string()}).parse(body);
-  if (Array.from(password).length < 8)
+  if (/[^!-~]/.test(password)) throw new Failure(400, "Επιτρέπονται μόνο λατινικά γράμματα (A–Z, a–z), αριθμοί (0–9) και σύμβολα ASCII. Χωρίς κενά ή emoji.");
+  if (password.length < 8)
     throw new Failure(400, "Ο κωδικός είναι πολύ μικρός. Χρειάζονται τουλάχιστον 8 χαρακτήρες.");
-  if (Buffer.byteLength(password) > 72)
-    throw new Failure(400, "Ο κωδικός ξεπερνά τα 72 bytes. Μείωσε το μήκος του.");
+  if (password.length > 72)
+    throw new Failure(400, "Ο κωδικός ξεπερνά τους 72 χαρακτήρες. Μείωσε το μήκος του.");
   return password;
 }
 const digest = (email: string, kind: string, code: string) =>

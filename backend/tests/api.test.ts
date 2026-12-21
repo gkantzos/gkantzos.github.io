@@ -29,13 +29,14 @@ test("MovieTime API", async (t) => {
   let code = "",
     auth = "",
     showId = "";
-  const account = { email: "test@example.com", password: "longtestpass" };
+  const account = { email: "test@example.com", password: "Movie!23" };
   configureEmail(async (_, c) => {
     code = c;
   });
   await t.test("specific password feedback", async () => {
-    for (const [password, message] of [["1234567","8 χαρακτήρες"], ["α".repeat(37),"72 bytes"]]) {
-      const result = await api.post("/api/auth/register").send({...account,password}).expect(400);
+    for (const [password, message] of [["1234567","8 χαρακτήρες"], ["a".repeat(73),"72 χαρακτήρες"], ["Movie123🎬","λατινικά"], ["Κωδικός123","λατινικά"]]) {
+      const path = message === "λατινικά" ? "reset-password" : "register";
+      const result = await api.post("/api/auth/"+path).send({...account,password,code:"000000"}).expect(400);
       assert.ok(result.body.error.includes(message));
     }
   });
@@ -84,7 +85,8 @@ test("MovieTime API", async (t) => {
   await t.test("password confirmation and rotation", async () => {
     const change = (currentPassword: string, newPassword: string) =>
       signed(api.patch("/api/auth/password")).send({currentPassword,newPassword});
-    const next = "another-test-password";
+    const next = "Movie_!9".repeat(9);
+    await api.post("/api/auth/reset-password").send({...account, code:"000000", password:"Movie 123"}).expect(400).expect(r=>assert.match(r.body.error,/λατινικά/));
     await change("wrong",next).expect(403);
     await change(account.password,"short").expect(400);
     await change(account.password,account.password).expect(400);

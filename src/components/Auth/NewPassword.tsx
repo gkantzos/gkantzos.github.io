@@ -4,8 +4,9 @@ import { Input } from '../ui';
 import styles from './AuthModal.module.css';
 
 export function passwordIssue(value: string) {
-  if (Array.from(value).length < 8) return 'Ο κωδικός είναι πολύ μικρός. Χρειάζονται τουλάχιστον 8 χαρακτήρες.';
-  if (new TextEncoder().encode(value).length > 72) return 'Ο κωδικός ξεπερνά τα 72 bytes. Μείωσε το μήκος του.';
+  if (/[^!-~]/.test(value)) return 'Επιτρέπονται μόνο λατινικά γράμματα (A–Z, a–z), αριθμοί (0–9) και σύμβολα ASCII. Χωρίς κενά ή emoji.';
+  if (value.length < 8) return 'Ο κωδικός είναι πολύ μικρός. Χρειάζονται τουλάχιστον 8 χαρακτήρες.';
+  if (value.length > 72) return 'Ο κωδικός ξεπερνά τους 72 χαρακτήρες. Μείωσε το μήκος του.';
   return '';
 }
 
@@ -23,7 +24,7 @@ export function NewPassword({value, repeat, change, confirm, single}: Props) {
     <div id={id} className={styles.tip} data-error={!!issue} aria-live="polite">
       <Icon aria-hidden size={16}/>
       <span>{issue || (value ? 'Ο κωδικός πληροί τις προϋποθέσεις.' :
-        'Χρησιμοποίησε τουλάχιστον 8 χαρακτήρες και έως 72 bytes. Τα ελληνικά γράμματα και τα emoji καταλαμβάνουν περισσότερα bytes από τα λατινικά γράμματα.')}</span>
+        'Χρησιμοποίησε 8–72 χαρακτήρες. Επιτρέπονται μόνο λατινικά γράμματα (A–Z, a–z), αριθμοί (0–9) και σύμβολα ASCII. Χωρίς κενά ή emoji.')}</span>
     </div>
     {!single && <Input className={styles.input} type="password" autoComplete="new-password"
       placeholder="Επιβεβαίωση κωδικού" value={repeat} aria-invalid={mismatch}
