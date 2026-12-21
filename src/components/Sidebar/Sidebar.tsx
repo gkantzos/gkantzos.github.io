@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { House, Clapperboard, Award, Heart, Ticket, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { House, Clapperboard, Award, Heart, Ticket, Menu } from 'lucide-react';
 import { Button } from '../ui';
 import styles from './Sidebar.module.css';
 import logo from '../../assets/moviesite logo.png';
@@ -14,7 +14,6 @@ const links = [
 export default function Sidebar() {
   const { pathname } = useLocation();
   const [compact, setCompact] = useState(() => localStorage.getItem('mt-sidebar') === 'icon');
-  const Toggle = compact ? PanelLeftOpen : PanelLeftClose;
   const action = compact ? 'Ανάπτυξη μενού' : 'Σύμπτυξη μενού';
   return <nav aria-label="Πλοήγηση" className={styles.sidebar} data-state={compact ? 'collapsed' : 'expanded'}>
     <Link to="/" className={styles.logo} aria-label="MovieTime">
@@ -25,7 +24,7 @@ export default function Sidebar() {
       aria-expanded={!compact} aria-controls="movie-links" onClick={() => {
         localStorage.setItem('mt-sidebar', compact ? 'full' : 'icon');
         setCompact(!compact);
-      }}><Toggle size={21}/></Button>
+      }}><Menu size={24} strokeWidth={2} aria-hidden="true"/></Button>
     <ul className={styles.navList} id="movie-links">
       {links.map(([to,label,Icon]) => {
         const active = pathname === to || (to === '/movies' && pathname.startsWith('/movie/'));
