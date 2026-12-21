@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top left, #103036, transparent 55%), #101016;
+  color: #dedee5;
+  font:
+    1rem/1.7 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 44rem;
+  margin: auto;
+  padding: 3rem 6vw 5rem;
+}
+a {
+  color: #71e4ef;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+h1,
+h2 {
+  color: white;
+  line-height: 1.25;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+h2 {
+  font-size: 1.25rem;
+  margin-top: 2rem;
+}
+small {
+  color: #bfc7cd;
+}
+header {
+  border-bottom: 1px solid #ffffff30;
+  padding-bottom: 1.5rem;
+}
