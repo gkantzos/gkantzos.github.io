@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { House, Clapperboard, Award, Heart, Ticket, Menu } from 'lucide-react';
+import { House, Clapperboard, Award, Heart, Ticket, Ellipsis } from 'lucide-react';
 import { Button } from '../ui';
 import styles from './Sidebar.module.css';
 import logo from '../../assets/moviesite logo.png';
@@ -20,11 +20,7 @@ export default function Sidebar() {
       <span className={styles.mark}><img src={logo} alt="" /></span>
       {!compact && <span className={styles.logoSubtitle}>cinemas</span>}
     </Link>
-    <Button className={styles.trigger} variant="ghost" aria-label={action} title={action}
-      aria-expanded={!compact} aria-controls="movie-links" onClick={() => {
-        localStorage.setItem('mt-sidebar', compact ? 'full' : 'icon');
-        setCompact(!compact);
-      }}><Menu size={24} strokeWidth={2} aria-hidden="true"/></Button>
+
     <ul className={styles.navList} id="movie-links">
       {links.map(([to,label,Icon]) => {
         const active = pathname === to || (to === '/movies' && pathname.startsWith('/movie/'));
@@ -35,5 +31,10 @@ export default function Sidebar() {
         </Link></li>;
       })}
     </ul>
+    <Button className={styles.trigger} variant="ghost" aria-label={action} title={action}
+      aria-expanded={!compact} aria-controls="movie-links" onClick={() => {
+        localStorage.setItem('mt-sidebar', compact ? 'full' : 'icon');
+        setCompact(!compact);
+      }}><Ellipsis size={24} strokeWidth={2.5} aria-hidden="true"/></Button>
   </nav>;
 }

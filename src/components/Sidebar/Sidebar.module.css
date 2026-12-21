@@ -81,13 +81,16 @@
 .sidebar[data-state=collapsed] .navLink {justify-content:center;padding-inline:0}
 .sidebar[data-state=collapsed] .icon {margin:0}
 @media(min-width:1024px){
+.sidebar .trigger {align-self:flex-end;margin:12px 0 16px}
+.sidebar .navList {min-height:0;overflow-y:auto;scrollbar-width:thin}
+.sidebar .logo {flex-shrink:0}
 .sidebar[data-state=collapsed] {width:80px;flex-basis:80px;min-width:80px;padding:0 14px}
 .sidebar[data-state=collapsed] .mark {width:44px;height:44px;filter:brightness(2)}
 .sidebar[data-state=collapsed] .mark img {width:800%;max-width:none;transform:translate(-22.3%,-43.2%)}
 .sidebar[data-state=collapsed] .logo {margin-bottom:20px}
 }
 @media(max-width:1023px){
-.sidebar {display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center}
-.sidebar .trigger {margin:0}
+.sidebar {display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center}
+.sidebar .trigger {margin:0;align-self:end}
 }
 @media(prefers-reduced-motion:no-preference){.sidebar{transition:flex-basis .22s,width .22s,min-width .22s}}
