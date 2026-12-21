@@ -153,3 +153,7 @@
     font-size: 0.8rem;
   }
 }
+
+.privacy { display:inline-block; margin-inline-start:14px; color:#71e4ef; text-underline-offset:4px; padding-block:6px; }
+.privacy:hover,.privacy:focus-visible { color:white; }
+@media(max-width:600px){.privacy{display:block;width:fit-content;margin:6px auto 0}}

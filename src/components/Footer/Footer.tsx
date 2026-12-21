@@ -23,7 +23,9 @@ const Footer: React.FC = () => {
         <a aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer"><Instagram size={20} /></a>
       </div>
 
-      <p className={styles.copy}>© {new Date().getFullYear()} MovieTime Cinemas. All rights reserved.</p>
+      <p className={styles.copy}>© {new Date().getFullYear()} MovieTime Cinemas. All rights reserved.
+        <a className={styles.privacy} href="/privacy.html" lang="en">Privacy Policy</a>
+      </p>
     </footer>
   );
 };
