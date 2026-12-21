@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { House, Clapperboard, Award, Heart, Ticket, Ellipsis } from 'lucide-react';
+import { House, Clapperboard, Award, Heart, Ticket, Menu } from 'lucide-react';
 import { Button } from '../ui';
 import styles from './Sidebar.module.css';
 import logo from '../../assets/moviesite logo.png';
@@ -35,6 +35,6 @@ export default function Sidebar() {
       aria-expanded={!compact} aria-controls="movie-links" onClick={() => {
         localStorage.setItem('mt-sidebar', compact ? 'full' : 'icon');
         setCompact(!compact);
-      }}><Ellipsis size={24} strokeWidth={2.5} aria-hidden="true"/></Button>
+      }}><Menu size={24} strokeWidth={2} aria-hidden="true"/></Button>
   </nav>;
 }
